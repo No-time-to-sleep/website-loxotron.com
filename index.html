@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 LOXOTRON - КРУТИ РУЛЕТКУ И ПРОДАЙ ДУШУ ЗА NFT 🔥</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Press+Start+2P&family=Creepster&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Orbitron', monospace;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        /* Глитч-эффект для заголовка */
+        .glitch-title {
+            font-family: 'Creepster', cursive;
+            position: relative;
+            color: #ff00ff;
+            text-shadow: 
+                0 0 10px #ff00ff,
+                0 0 20px #ff00ff,
+                0 0 40px #ff00ff,
+                0 0 80px #ff00ff;
+            animation: glitch-anim 2s infinite;
+        }
+        
+        @keyframes glitch-anim {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff; }
+            40% { transform: translate(-2px, -2px); text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000; }
+            60% { transform: translate(2px, 2px); text-shadow: 0 0 10px #ffff00, 0 0 20px #ffff00; }
+            80% { transform: translate(2px, -2px); text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff; }
+        }
+        
+        /* Неоновая кнопка */
+        .neon-btn {
+            background: linear-gradient(45deg, #ff00ff, #00ffff);
+            border: 3px solid #fff;
+            box-shadow: 
+                0 0 20px #ff00ff,
+                inset 0 0 20px rgba(255,255,255,0.2);
+            animation: pulse-neon 1.5s infinite;
+            font-family: 'Press Start 2P', cursive;
+            text-transform: uppercase;
+        }
+        
+        @keyframes pulse-neon {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 20px #ff00ff; }
+            50% { transform: scale(1.05); box-shadow: 0 0 40px #ff00ff, 0 0 60px #00ffff; }
+        }
+        
+        /* Рулетка */
+        .roulette-container {
+            position: relative;
+            width: 350px;
+            height: 350px;
+            margin: 0 auto;
+            filter: drop-shadow(0 0 30px rgba(255,0,255,0.5));
+        }
+        
+        .roulette-wheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            position: relative;
+            transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+            border: 8px solid #ff00ff;
+            box-shadow: 
+                0 0 50px rgba(255,0,255,0.5),
+                inset 0 0 50px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+        
+        .sector {
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            transform-origin: right bottom;
+            left: 0;
+            top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 14px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            clip-path: polygon(100% 100%, 0 100%, 0 0);
+        }
+        
+        .sector-text {
+            position: absolute;
+            transform: rotate(-22.5deg) translateX(60px) translateY(40px);
+            white-space: nowrap;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+        
+        .pointer {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 50px;
+            background: linear-gradient(to bottom, #ffff00, #ff0000);
+            clip-path: polygon(50% 100%, 0 0, 100% 0);
+            z-index: 100;
+            filter: drop-shadow(0 0 10px #ffff00);
+            animation: pointer-bounce 1s infinite;
+        }
+        
+        @keyframes pointer-bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+        
+        .center-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, #000 30%, #ff00ff 100%);
+            border-radius: 50%;
+            border: 4px solid #fff;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 0 30px #ff00ff;
+        }
+        
+        /* Бегущие строки */
+        .ticker-top {
+            background: #ff00ff;
+            color: #000;
+            font-weight: 900;
+            overflow: hidden;
+            white-space: nowrap;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 12px;
+            padding: 10px 0;
+        }
+        
+        .ticker-content {
+            display: inline-block;
+            animation: scroll 20s linear infinite;
+        }
+        
+        @keyframes scroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        /* Модальные окна призов */
+        .prize-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .prize-modal.active {
+            display: flex;
+            animation: modal-pop 0.3s ease;
+        }
+        
+        @keyframes modal-pop {
+            0% { transform: scale(0); opacity: 0; }
+            80% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+        
+        .prize-content {
+            background: linear-gradient(135deg, #1a0033, #000);
+            border: 4px solid;
+            border-image: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00) 1;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(255,0,255,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .prize-content::before {
+            content: '';
+            position: absolute;
+            inset: -50%;
+            background: conic-gradient(transparent, rgba(255,255,255,0.1), transparent 30%);
+            animation: rotate 4s linear infinite;
+        }
+        
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+        
+        .prize-inner {
+            position: relative;
+            z-index: 1;
+            background: #000;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        /* Плавающие эмодзи */
+        .floating-emoji {
+            position: fixed;
+            font-size: 30px;
+            pointer-events: none;
+            animation: float-up 3s ease-out forwards;
+            z-index: 9998;
+        }
+        
+        @keyframes float-up {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+        
+        /* Эффект дрожания экрана */
+        .shake-screen {
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+        }
+        
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-4px, 0, 0); }
+            20%, 80% { transform: translate3d(8px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-16px, 0, 0); }
+            40%, 60% { transform: translate3d(16px, 0, 0); }
+        }
+        
+        /* Анимированный фон */
+        .bg-animation {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255,0,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255,255,0,0.1) 0%, transparent 50%);
+            animation: bg-move 10s ease infinite;
+        }
+        
+        @keyframes bg-move {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-20px, -20px); }
+        }
+        
+        .scam-badge {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #ff0000;
+            color: #fff;
+            padding: 10px 20px;
+            font-weight: 900;
+            transform: rotate(-15deg);
+            box-shadow: 0 0 20px #ff0000;
+            animation: scam-pulse 1s infinite;
+            z-index: 100;
+            cursor: pointer;
+        }
+        
+        @keyframes scam-pulse {
+            0%, 100% { transform: rotate(-15deg) scale(1); }
+            50% { transform: rotate(-15deg) scale(1.1); }
+        }
+        
+        .fake-chat {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            width: 300px;
+            background: #111;
+            border: 2px solid #ff00ff;
+            border-radius: 10px;
+            display: none;
+            z-index: 99;
+        }
+        
+        .fake-chat-header {
+            background: #ff00ff;
+            color: #000;
+            padding: 10px;
+            font-weight: 900;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .fake-chat-body {
+            padding: 15px;
+            height: 200px;
+            overflow-y: auto;
+            font-size: 12px;
+        }
+        
+        .chat-message {
+            margin-bottom: 10px;
+            padding: 8px;
+            border-radius: 5px;
+            background: #222;
+            animation: message-pop 0.3s ease;
+        }
+        
+        @keyframes message-pop {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <div class="bg-animation"></div>
+    
+    <!-- Scam Badge -->
+    <div class="scam-badge" onclick="toggleChat()">
+        ⚠️ 100% SCAM ⚠️<br>
+        <small>ЖМИ СЮДА</small>
+    </div>
+    
+    <!-- Fake Chat -->
+    <div class="fake-chat" id="fakeChat">
+        <div class="fake-chat-header">
+            <span>🔴 Поддержка (бот)</span>
+            <button onclick="toggleChat()" style="background:none;border:none;color:#000;cursor:pointer;">×</button>
+        </div>
+        <div class="fake-chat-body" id="chatBody">
+            <div class="chat-message">
+                <strong style="color:#ff00ff;">Агент Василий:</strong><br>
+                Здравствуйте! Я искусственный интеллект с эмоциональным расстройством. Чем могу не помочь?
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Ticker -->
+    <div class="ticker-top">
+        <div class="ticker-content">
+            🚨 СРОЧНО! Продай почку прямо сейчас и получи скидку 10% на вторую! | 
+            💀 Сегодня уже 666 человек потеряли последние деньги! | 
+            🔥 АКЦИЯ: Купи воздух по цене золота! | 
+            💸 Ваш счёт арестован (шутка, но нет) | 
+            🎰 Крути рулетку - теряй достоинство! | 
+            ⚠️ Внимание: Мы записываем ваши слёзы для продажи третьим лицам! |
+        </div>
+    </div>
+
+    <!-- Slave Modal -->
+    <div id="slaveModal" class="prize-modal active">
+        <div class="prize-content">
+            <div class="prize-inner">
+                <h2 style="color:#ff0000;font-size:24px;margin-bottom:20px;text-shadow:0 0 10px #ff0000;">📜 РАБСКИЙ КОНТРАКТ 📜</h2>
+                <div style="background:#000;border:2px solid #333;padding:15px;height:200px;overflow-y:auto;text-align:left;font-size:11px;color:#888;margin-bottom:20px;">
+                    <p style="color:#ff0000;margin-bottom:10px;">⚠️ ВНИМАНИЕ! Нажимая "Я СОГЛАСЕН", вы подтверждаете:</p>
+                    <p>• Я добровольно передаю Loxotron Corp права на мою печень, почки и селезёнку</p>
+                    <p>• Я разрешаю продавать мои персональные данные бабкам на рынке</p>
+                    <p>• Я обязуюсь смеяться над шутками CEO даже если они про мою маму</p>
+                    <p>• Я понимаю, что "выигрыш" - это метафора моей жизни (постоянные потери)</p>
+                    <p>• Loxotron имеет право забирать мои органы в качестве комиссии</p>
+                    <p>• Я согласен работать 25 часов в сутки на благо корпорации</p>
+                    <p>• Моя перваяbornая душепринадлежит компании</p>
+                    <p>• Я признаю, что существование - это ошибка</p>
+                    <p style="color:#00ff00;margin-top:10px;">Нажимая "Принять", вы отказываетесь от права на жалобы, слёзы и человеческое достоинство.</p>
+                </div>
+                <label style="display:flex;align-items:center;gap:10px;cursor:pointer;margin-bottom:20px;">
+                    <input type="checkbox" id="slaveCheck" style="width:20px;height:20px;accent-color:#ff0000;">
+                    <span style="font-size:12px;">Я добровольно (под дулом пистолета) согласен стать цифровым рабом</span>
+                </label>
+                <button id="acceptBtn" disabled style="width:100%;padding:15px;background:#333;color:#666;border:2px solid #555;font-family:'Press Start 2P';cursor:not-allowed;transition:all 0.3s;">
+                    ПРИНЯТЬ РАБСТВО
+                </button>
+                <p style="font-size:10px;color:#444;margin-top:10px;">* Отказ невозможен. Кнопка "Отмена" была продана на eBay.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header style="border-bottom:4px solid #ff00ff;background:rgba(0,0,0,0.9);position:sticky;top:0;z-index:100;">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div>
+                    <h1 class="glitch-title text-5xl md:text-7xl text-center">LOXOTRON</h1>
+                    <p style="color:#00ffff;text-align:center;font-size:12px;letter-spacing:5px;text-shadow:0 0 10px #00ffff;">
+                        КОРПОРАЦИЯ АБСУРДА И РАЗОРЕНИЯ
+                    </p>
+                </div>
+                
+                <nav class="flex flex-wrap justify-center gap-3">
+                    <a href="index.html" style="padding:10px 20px;background:#ff00ff;color:#000;font-weight:900;border:3px solid #fff;box-shadow:0 0 20px #ff00ff;text-decoration:none;clip-path:polygon(10% 0, 100% 0, 90% 100%, 0% 100%);">
+                        🎰 ГЛАВНАЯ
+                    </a>
+                    <a href="airline.html" style="padding:10px 20px;background:#000;color:#ff0000;border:3px solid #ff0000;font-weight:900;text-decoration:none;clip-path:polygon(10% 0, 100% 0, 90% 100%, 0% 100%);transition:all 0.3s;" onmouseover="this.style.background='#ff0000';this.style.color='#000';" onmouseout="this.style.background='#000';this.style.color='#ff0000';">
+                        ✈️ АВИА
+                    </a>
+                    <a href="betting.html" style="padding:10px 20px;background:#000;color:#00ff00;border:3px solid #00ff00;font-weight:900;text-decoration:none;clip-path:polygon(10% 0, 100% 0, 90% 100%, 0% 100%);transition:all 0.3s;" onmouseover="this.style.background='#00ff00';this.style.color='#000';" onmouseout="this.style.background='#000';this.style.color='#00ff00';">
+                        🎲 СТАВКИ
+                    </a>
+                    <a href="bank.html" style="padding:10px 20px;background:#000;color:#ffff00;border:3px solid #ffff00;font-weight:900;text-decoration:none;clip-path:polygon(10% 0, 100% 0, 90% 100%, 0% 100%);transition:all 0.3s;" onmouseover="this.style.background='#ffff00';this.style.color='#000';" onmouseout="this.style.background='#000';this.style.color='#ffff00';">
+                        🏦 БАНК
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-4 py-8">
+        
+        <!-- Hero -->
+        <div class="text-center mb-12">
+            <h2 style="font-size:36px;color:#ffff00;text-shadow:0 0 20px #ffff00;margin-bottom:20px;" class="md:text-6xl">
+                КРУТИ РУЛЕТКУ СУДЬБЫ
+            </h2>
+            <p style="color:#ff00ff;font-size:18px;margin-bottom:30px;text-shadow:0 0 10px #ff00ff;">
+                Каждый спин стоит одну иллюзию счастья и половину рассудка!<br>
+                Выигрывайте печени, долги, встречи с бывшими и экзистенциальный кризис!
+            </p>
+            
+            <div style="display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:30px;">
+                <div style="background:linear-gradient(45deg,#ff0000,#ff00ff);padding:3px;border-radius:10px;">
+                    <div style="background:#000;padding:15px 25px;border-radius:8px;">
+                        <div style="font-size:24px;font-weight:900;color:#fff;">666,999</div>
+                        <div style="font-size:10px;color:#ff00ff;">ОНЛАЙН РАБОВ</div>
+                    </div>
+                </div>
+                <div style="background:linear-gradient(45deg,#00ff00,#00ffff);padding:3px;border-radius:10px;">
+                    <div style="background:#000;padding:15px 25px;border-radius:8px;">
+                        <div style="font-size:24px;font-weight:900;color:#fff;">-99.9%</div>
+                        <div style="font-size:10px;color:#00ff00;">ШАНС НА УСПЕХ</div>
+                    </div>
+                </div>
+                <div style="background:linear-gradient(45deg,#ffff00,#ff0000);padding:3px;border-radius:10px;">
+                    <div style="background:#000;padding:15px 25px;border-radius:8px;">
+                        <div style="font-size:24px;font-weight:900;color:#fff;">₽0.00</div>
+                        <div style="font-size:10px;color:#ffff00;">ВАШ БАЛАНС</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Roulette -->
+        <div class="max-w-2xl mx-auto mb-16">
+            <div style="background:linear-gradient(135deg,rgba(255,0,255,0.1),rgba(0,0,0,0.8));border:4px solid #ff00ff;border-radius:30px;padding:40px;box-shadow:0 0 50px rgba(255,0,255,0.3);">
+                <div class="roulette-container">
+                    <div class="pointer"></div>
+                    <div id="wheel" class="roulette-wheel">
+                        <!-- Сектора создадим через JS для точности -->
+                    </div>
+                    <div class="center-circle">💀</div>
+                </div>
+
+                <div class="text-center mt-8">
+                    <button id="spinBtn" class="neon-btn text-white py-6 px-12 rounded-full text-xl font-bold w-full md:w-auto">
+                        🔥 КРУТИТЬ (-1 НАДЕЖДА) 🔥
+                    </button>
+                    <p style="font-size:11px;color:#666;margin-top:10px;">
+                        * Нажимая кнопку, вы соглашаетесь с возможной потерей рассудка
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rhetorical Questions Section -->
+        <div class="max-w-4xl mx-auto mb-16">
+            <h3 style="font-size:24px;color:#00ffff;text-align:center;margin-bottom:20px;text-shadow:0 0 10px #00ffff;">
+                ❓ ЭКЗИСТЕНЦИАЛЬНЫЕ ВОПРОСЫ (выбор обязателен)
+            </h3>
+            
+            <div class="space-y-4">
+                <!-- Question 1 -->
+                <div style="background:linear-gradient(135deg,#1a0033,#000);border:2px solid #ff00ff;padding:20px;border-radius:15px;">
+                    <p style="color:#ff00ff;font-size:16px;margin-bottom:15px;font-weight:bold;">
+                        🤔 Если дерево упадёт в лесу, и никто не услышит, можно ли продать его на Avito?
+                    </p>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                        <button onclick="rhetoricalAnswer('tree', 'Да, но с доставкой в другую реальность')" style="flex:1;min-width:150px;padding:12px;background:#ff00ff;color:#000;border:none;border-radius:8px;font-weight:bold;cursor:pointer;transition:all 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                            🌲 Продать сразу
+                        </button>
+                        <button onclick="rhetoricalAnswer('tree', 'Нет, лес уже принадлежит Loxotron')" style="flex:1;min-width:150px;padding:12px;background:#000;color:#ff00ff;border:2px solid #ff00ff;border-radius:8px;font-weight:bold;cursor:pointer;transition:all 0.3s;" onmouseover="this.style.background='#ff00ff';this.style.color='#000'" onmouseout="this.style.background='#000';this.style.color='#ff00ff'">
+                            🚫 Упало = наше
+                        </button>
+                        <button onclick="rhetoricalAnswer('tree', 'Дерево уже выставлено на аукционе ваших данных')" style="flex:1;min-width:150px;padding:12px;background:#330033;color:#ff88ff;border:2px solid #ff00ff;border-radius:8px;font-weight:bold;cursor:pointer;">
+                            💸 Купить назад
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div style="background:linear-gradient(135deg,#001a1a,#000);border:2px solid #00ffff;padding:20px;border-radius:15px;">
+                    <p style="color:#00ffff;font-size:16px;margin-bottom:15px;font-weight:bold;">
+                        🤔 Сколько программистов нужно, чтобы вкрутить лампочку в Loxotron?
+                    </p>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                        <button onclick="rhetoricalAnswer('programmers', 'Ноль. Мы используем вашу надежду как источник света')" style="flex:1;min-width:150px;padding:12px;background:#00ffff;color:#000;border:none;border-radius:8px;font-weight:bold;cursor:pointer;">
+                            💡 0 (ноль)
+                        </button>
+                        <button onclick="rhetoricalAnswer('programmers', '666. И все придумают новый способ списать комиссию')" style="flex:1;min-width:150px;padding:12px;background:#000;color:#00ffff;border:2px solid #00ffff;border-radius:8px;font-weight:bold;cursor:pointer;">
+                            👨‍💻 666 штук
+                        </button>
+                        <button onclick="rhetoricalAnswer('programmers', 'Один, но он забыл что такое свет')" style="flex:1;min-width:150px;padding:12px;background:#003333;color:#00ffff;border:2px solid #00ffff;border-radius:8px;font-weight:bold;cursor:pointer;">
+                            👻 Только кот
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div style="background:linear-gradient(135deg,#1a1a00,#000);border:2px solid #ffff00;padding:20px;border-radius:15px;">
+                    <p style="color:#ffff00;font-size:16px;margin-bottom:15px;font-weight:bold;">
+                        🤔 Если бывшая вернулась, а кредит не ушёл, что делать первым делом?
+                    </p>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                        <button onclick="rhetoricalAnswer('ex', 'Спрятаться. Они всегда приходят вместе')" style="flex:1;min-width:150px;padding:12px;background:#ffff00;color:#000;border:none;border-radius:8px;font-weight:bold;cursor:pointer;">
+                            🏃 Бежать
+                        </button>
+                        <button onclick="rhetoricalAnswer('ex', 'Проверить, не продал ли банк ваш дом')" style="flex:1;min-width:150px;padding:12px;background:#000;color:#ffff00;border:2px solid #ffff00;border-radius:8px;font-weight:bold;cursor:pointer;">
+                            🏠 Проверить дом
+                        </button>
+                        <button onclick="rhetoricalAnswer('ex', 'Написать в поддержку Loxotron (бот Василий ждёт)')" style="flex:1;min-width:150px;padding:12px;background:#333300;color:#ffff00;border:2px solid #ffff00;border-radius:8px;font-weight:bold;cursor:pointer;">
+                            🤖 Жаловаться боту
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div style="background:linear-gradient(135deg,#1a0a00,#000);border:2px solid #ff6600;padding:20px;border-radius:15px;">
+                    <p style="color:#ff6600;font-size:16px;margin-bottom:15px;font-weight:bold;">
+                        🤔 Почему кнопка "Выиграть" всегда серого цвета?
+                    </p>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                        <button onclick="rhetoricalAnswer('button', 'Потому что цвет надежды - это серый')" style="flex:1;min-width:150px;padding:12px;background:#ff6600;color:#000;border:none;border-radius:8px;font-weight:bold;cursor:pointer;">
+                            🎨 Эстетика
+                        </button>
+                        <button onclick="rhetoricalAnswer('button', 'Она работает, но только для CEO')" style="flex:1;min-width:150px;padding:12px;background:#000;color:#ff6600;border:2px solid #ff6600;border-radius:8px;font-weight:bold;cursor:pointer;">
+                            👔 Привилегии
+                        </button>
+                        <button onclick="rhetoricalAnswer('button', 'Мы продали цвет кнопки на аукционе')" style="flex:1;min-width:150px;padding:12px;background:#331100;color:#ff6600;border:2px solid #ff6600;border-radius:8px;font-weight:bold;cursor:pointer;">
+                            💰 Продано
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div style="background:linear-gradient(135deg,#0a001a,#000);border:2px solid #aa00ff;padding:20px;border-radius:15px;">
+                    <p style="color:#aa00ff;font-size:16px;margin-bottom:15px;font-weight:bold;">
+                        🤔 Где находится конец этой страницы, и есть ли там Wi-Fi?
+                    </p>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                        <button onclick="rhetoricalAnswer('end', 'Конец - это начало нового кредита')" style="flex:1;min-width:150px;padding:12px;background:#aa00ff;color:#000;border:none;border-radius:8px;font-weight:bold;cursor:pointer;">
+                            🔄 Циклично
+                        </button>
+                        <button onclick="rhetoricalAnswer('end', 'Wi-Fi платный. 1 душа за минуту')" style="flex:1;min-width:150px;padding:12px;background:#000;color:#aa00ff;border:2px solid #aa00ff;border-radius:8px;font-weight:bold;cursor:pointer;">
+                            📶 Платный Wi-Fi
+                        </button>
+                        <button onclick="rhetoricalAnswer('end', 'Прокрутите вниз, чтобы узнать (там коллектор)')" style="flex:1;min-width:150px;padding:12px;background:#220044;color:#aa00ff;border:2px solid #aa00ff;border-radius:8px;font-weight:bold;cursor:pointer;">
+                            ⬇️ Смотреть вниз
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto mb-16">
+            <div style="background:linear-gradient(135deg,#1a0033,#000);border:2px solid #ff00ff;padding:30px;border-radius:20px;position:relative;overflow:hidden;">
+                <div style="font-size:48px;position:absolute;top:-20px;right:-20px;opacity:0.3;">💸</div>
+                <h3 style="color:#ff00ff;font-size:20px;margin-bottom:15px;">💰 Мгновенное Разорение™</h3>
+                <p style="font-size:12px;color:#888;line-height:1.6;">
+                    Наши алгоритмы настолько быстрые, что вы успеваете потерять деньги ДО того, как они поступили на счёт. 
+                    Мы используем технологию Time-Travel Debt™.
+                </p>
+                <div style="margin-top:15px;padding:10px;background:rgba(255,0,0,0.1);border-left:3px solid #ff0000;">
+                    <small style="color:#ff6666;">"Я обанкротился быстрее, чем успел нажать кнопку!" - Реальный отзыв (мы заплатили ему ложью)</small>
+                </div>
+            </div>
+
+            <div style="background:linear-gradient(135deg,#001a1a,#000);border:2px solid #00ffff;padding:30px;border-radius:20px;position:relative;overflow:hidden;">
+                <div style="font-size:48px;position:absolute;top:-20px;right:-20px;opacity:0.3;">🫁</div>
+                <h3 style="color:#00ffff;font-size:20px;margin-bottom:15px;">🫁 Программа Донор 2.0</h3>
+                <p style="font-size:12px;color:#888;line-height:1.6;">
+                    Сдайте органы прямо сейчас и получите NFT вашей печени! 
+                    Коллекционеры с удовольствием купят право собственности на вашу биологическую жидкость.
+                </p>
+                <button style="margin-top:15px;width:100%;padding:10px;background:#00ffff;color:#000;border:none;font-weight:900;cursor:pointer;" onclick="alert('Ваша заявка на удаление почки принята! Ожидайте курьера в течение 5 минут.')">
+                    ЗАПИСАТЬСЯ НА СДАЧУ
+                </button>
+            </div>
+
+            <div style="background:linear-gradient(135deg,#1a1a00,#000);border:2px solid #ffff00;padding:30px;border-radius:20px;position:relative;overflow:hidden;">
+                <div style="font-size:48px;position:absolute;top:-20px;right:-20px;opacity:0.3;">👻</div>
+                <h3 style="color:#ffff00;font-size:20px;margin-bottom:15px;">👻 Духовная Поддержка</h3>
+                <p style="font-size:12px;color:#888;line-height:1.6;">
+                    Наши консультанты - бывшие экстрасенсы с криминальным прошлым. 
+                    Они помогут вам связаться с вашими деньгами, которые уже ушли в мир иной.
+                </p>
+                <div style="margin-top:15px;font-size:10px;color:#555;text-align:center;">
+                    * Сеансы проводятся в заброшенной больнице. Приносите свои таблетки.
+                </div>
+            </div>
+        </div>
+
+        <!-- Live Feed -->
+        <div style="max-w-4xl mx-auto;background:#111;border:2px solid #333;border-radius:15px;padding:20px;margin-bottom:20px;">
+            <h4 style="color:#ff0000;font-size:18px;margin-bottom:15px;display:flex;align-items:center;gap:10px;">
+                <span style="animation:pulse 1s infinite;">🔴</span> 
+                ЖИВАЯ ЛЕНТА ПОТЕРЬ:
+            </h4>
+            <div id="liveFeed" style="font-size:12px;color:#666;line-height:2;">
+                <!-- JS will populate this -->
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer style="border-top:4px solid #ff00ff;background:#000;padding:40px 20px;text-align:center;">
+        <p style="color:#444;font-size:12px;margin-bottom:10px;">
+            © 2024 Loxotron Corp. Все права зарезервированы. Ваша душа уже наша.
+        </p>
+        <p style="color:#222;font-size:10px;">
+            Если вы читаете это - вы уже согласились с условиями. Попытки покинуть сайт будут расценены как нарушение договора. 
+            Мы знаем где вы живёте (мы продали эту информацию третьим лицам). 
+            Сайт разработан на коленке бывшим заключённым под чистой энергией разочарования.
+        </p>
+        <div style="margin-top:20px;display:flex;justify-content:center;gap:20px;font-size:20px;">
+            <span>💀</span><span>🎰</span><span>💸</span><span>🔥</span><span>☠️</span>
+        </div>
+    </footer>
+
+    <!-- Prize Modals -->
+    <div id="prizeModal" class="prize-modal">
+        <div class="prize-content" id="prizeContent">
+            <!-- Content injected by JS -->
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        
+        // Создание секторов рулетки
+        const wheel = document.getElementById('wheel');
+        const sectors = [
+            { color: '#ff006e', text: 'ПЕЧЕНЬ', icon: '🫁' },
+            { color: '#8338ec', text: 'ДОЛГИ', icon: '💸' },
+            { color: '#3a86ff', text: 'БЫВШАЯ', icon: '💔' },
+            { color: '#06ffa5', text: 'СМЫСЛ', icon: '❓' },
+            { color: '#ffbe0b', text: 'КОФЕ', icon: '☕' },
+            { color: '#fb5607', text: 'НАЛОГИ', icon: '📋' },
+            { color: '#ff006e', text: 'СОЖАЛЕНИЕ', icon: '😞' },
+            { color: '#8338ec', text: 'ПУСТОТА', icon: '🕳️' }
+        ];
+        
+        sectors.forEach((sector, i) => {
+            const angle = i * 45;
+            const div = document.createElement('div');
+            div.className = 'sector';
+            div.style.transform = `rotate(${angle}deg)`;
+            div.style.background = `conic-gradient(from 0deg, ${sector.color} 0deg, ${sector.color} 45deg, transparent 45deg)`;
+            div.style.background = sector.color;
+            div.innerHTML = `<div style="transform:rotate(22.5deg) translate(80px);font-size:11px;color:#fff;text-shadow:2px 2px 4px rgba(0,0,0,0.9);font-weight:900;white-space:nowrap;">${sector.text}</div>`;
+            wheel.appendChild(div);
+        });
+
+        // Slave Modal Logic
+        const modal = document.getElementById('slaveModal');
+        const checkbox = document.getElementById('slaveCheck');
+        const acceptBtn = document.getElementById('acceptBtn');
+
+        checkbox.addEventListener('change', (e) => {
+            if (e.target.checked) {
+                acceptBtn.disabled = false;
+                acceptBtn.style.background = '#ff0000';
+                acceptBtn.style.color = '#fff';
+                acceptBtn.style.cursor = 'pointer';
+                acceptBtn.style.boxShadow = '0 0 20px #ff0000';
+                acceptBtn.innerHTML = '🔥 ПРИНЯТЬ РАБСТВО 🔥';
+            } else {
+                acceptBtn.disabled = true;
+                acceptBtn.style.background = '#333';
+                acceptBtn.style.color = '#666';
+                acceptBtn.style.cursor = 'not-allowed';
+                acceptBtn.style.boxShadow = 'none';
+                acceptBtn.innerHTML = 'ПРИНЯТЬ РАБСТВО';
+            }
+        });
+
+        acceptBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+            createConfetti();
+            setTimeout(() => {
+                alert('🎉 Поздравляем! Вы официально стали цифровым рабом Loxotron Corp!\n\nВаш ID: #666-LOX-999\nВаш долг: ∞ рублей\nВаша надежда: 0%\n\nДобро пожаловать в ад! 🎉');
+            }, 500);
+        });
+
+        function createConfetti() {
+            const emojis = ['💀', '💸', '🔥', '🎰', '☠️', '💔', '😭', '🤡'];
+            for (let i = 0; i < 50; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-emoji';
+                el.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 5000);
+            }
+        }
+
+        // Roulette Logic с модалками
+        const spinBtn = document.getElementById('spinBtn');
+        const prizeModal = document.getElementById('prizeModal');
+        const prizeContent = document.getElementById('prizeContent');
+        let isSpinning = false;
+        let currentRotation = 0; // Для отслеживания текущего угла
+
+        const prizes = [
+            { 
+                name: "БЕСПЛАТНАЯ ПЕЧЕНЬ", 
+                desc: "Вы выиграли право сдать печень! Наш курьер уже едет к вам.",
+                color: "#ff006e",
+                action: () => {
+                    return `
+                        <div class="prize-inner">
+                            <div style="font-size:60px;margin-bottom:20px;">🫁</div>
+                            <h3 style="color:#ff006e;font-size:24px;margin-bottom:15px;">ПОЗДРАВЛЯЕМ!</h3>
+                            <p style="color:#fff;margin-bottom:20px;">Вы выиграли бесплатную операцию по удалению печени!</p>
+                            <div style="background:#1a0000;border:2px solid #ff006e;padding:15px;border-radius:10px;margin-bottom:20px;text-align:left;font-size:12px;">
+                                <p style="color:#ff6666;margin-bottom:10px;">📋 Инструкция:</p>
+                                <p>1. Лягте на ближайший стол</p>
+                                <p>2. Не дышите 5 минут (для экономии анестезии)</p>
+                                <p>3. Подпишите бумагу о добровольном (нет) донорстве</p>
+                                <p>4. Мы заберём орган в течение 24 часов</p>
+                            </div>
+                            <button onclick="closePrizeModal()" style="padding:15px 30px;background:#ff006e;color:#fff;border:none;font-weight:900;cursor:pointer;border-radius:5px;">
+                                Я ГОТОВ К ОПЕРАЦИИ
+                            </button>
+                        </div>
+                    `;
+                }
+            },
+            { 
+                name: "ДОЛГОВАЯ ЯМА", 
+                desc: "+500,000₽ долга мгновенно!",
+                color: "#8338ec",
+                action: () => {
+                    return `
+                        <div class="prize-inner">
+                            <div style="font-size:60px;margin-bottom:20px;">💸</div>
+                            <h3 style="color:#8338ec;font-size:24px;margin-bottom:15px;">УДАЧА!</h3>
+                            <p style="color:#fff;margin-bottom:20px;">Вам начислено 500,000₽ долга под 666% годовых!</p>
+                            <div style="background:#1a0033;border:2px solid #8338ec;padding:15px;border-radius:10px;margin-bottom:20px;">
+                                <p style="color:#aa88ff;font-size:12px;">📞 Вам перезвонит наш коллектор Михалыч через 5 секунд...</p>
+                                <p style="color:#ff0000;font-size:24px;margin-top:10px;animation:pulse 1s infinite;">☎️ ЗВОНОК...</p>
+                            </div>
+                            <button onclick="closePrizeModal()" style="padding:15px 30px;background:#8338ec;color:#fff;border:none;font-weight:900;cursor:pointer;border-radius:5px;">
+                                СКРЫТЬСЯ ОТ КОЛЛЕКТОРОВ
+                            </button>
+                        </div>
+                    `;
+                }
+            },
+            { 
+                name: "ВСТРЕЧА С БЫВШЕЙ", 
+                desc: "Она напишет вам сегодня ночью с 'привет как дела'",
+                color: "#3a86ff",
+                action: () => {
+                    return `
+                        <div class="prize-inner">
+                            <div style="font-size:60px;margin-bottom:20px;">💔</div>
+                            <h3 style="color:#3a86ff;font-size:24px;margin-bottom:15px;">СЮРПРИЗ!</h3>
+                            <div style="background:#001a33;border:2px solid #3a86ff;padding:15px;border-radius:10px;margin-bottom:20px;text-align:left;">
+                                <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+                                    <div style="width:40px;height:40px;background:#444;border-radius:50%;"></div>
+                                    <div>
+                                        <div style="color:#3a86ff;font-weight:900;">Бывшая 💅</div>
+                                        <div style="font-size:10px;color:#666;">онлайн 3 минуты назад</div>
+                                    </div>
+                                </div>
+                                <div style="background:#222;padding:10px;border-radius:5px;margin-bottom:5px;">
+                                    <p style="font-size:13px;color:#fff;">Привет... Как дела? 😏</p>
+                                    <p style="font-size:10px;color:#666;text-align:right;">03:47</p>
+                                </div>
+                                <div style="background:#222;padding:10px;border-radius:5px;">
+                                    <p style="font-size:13px;color:#fff;">У меня к тебе дело... У меня ребёнок. Не твой, но деньги нужны 😇</p>
+                                    <p style="font-size:10px;color:#666;text-align:right;">03:48</p>
+                                </div>
+                            </div>
+                            <button onclick="closePrizeModal()" style="padding:15px 30px;background:#3a86ff;color:#fff;border:none;font-weight:900;cursor:pointer;border-radius:5px;">
+                                ЗАБЛОКИРОВАТЬ И ПЛАКАТЬ
+                            </button>
+                        </div>
+                    `;
+                }
+            },
+            { 
+                name: "СМЫСЛ ЖИЗНИ", 
+                desc: "Шутка. Смысла нет.",
+                color: "#06ffa5",
+                action: () => {
+                    return `
+                        <div class="prize-inner">
+                            <div style="font-size:60px;margin-bottom:20px;">❓</div>
+                            <h3 style="color:#06ffa5;font-size:24px;margin-bottom:15px;">42</h3>
+                            <p style="color:#fff;margin-bottom:20px;">Вы нашли ответ на главный вопрос жизни!</p>
+                            <div style="background:#001a0d;border:2px solid #06ffa5;padding:20px;border-radius:10px;margin-bottom:20px;">
+                                <p style="color:#06ffa5;font-size:18px;font-style:italic;">"Смысл жизни в том, чтобы купить больше крипты и потерять всё на рулетке"</p>
+                                <p style="color:#06663d;font-size:12px;text-align:right;margin-top:10px;">- Deep Thought (Loxotron Edition)</p>
+                            </div>
+                            <p style="font-size:12px;color:#888;margin-bottom:20px;">Но серьёзно, смысла нет. Мы вам соврали.</p>
+                            <button onclick="closePrizeModal()" style="padding:15px 30px;background:#06ffa5;color:#000;border:none;font-weight:900;cursor:pointer;border-radius:5px;">
+                                ПРИНЯТЬ АБСУРД
+                            </button>
+                        </div>
+                    `;
+                }
+            },
+            { 
+                name: "ХОЛОДНЫЙ КОФЕ", 
+                desc: "Тот самый, который вы заказывали 3 часа назад",
+                color: "#ffbe0b",
+                action: () => {
+                    return `
+                        <div class="prize-inner">
+                            <div style="font-size:60px;margin-bottom:20px;">☕</div>
+                            <h3 style="color:#ffbe0b;font-size:24px;margin-bottom:15px;">ПОЛУЧИТЕ!</h3>
+                            <p style="color:#fff;margin-bottom:20px;">Ваш заказ готов!</p>
+                            <div style="background:#1a1500;border:2px solid #ffbe0b;padding:15px;border-radius:10px;margin-bottom:20px;text-align:left;">
+                                <p style="color:#ffbe0b;margin-bottom:10px;">📦 Заказ #666:</p>
+                                <p style="font-size:14px;color:#ccc;">• Латте (холодный как ваше сердце)</p>
+                                <p style="font-size:14px;color:#ccc;">• Круассан (твёрдый как ваша жизнь)</p>
+                                <p style="font-size:14px;color:#ccc;">• Чек (большой как ваши долги)</p>
+                                <hr style="border-color:#333;margin:10px 0;">
+                                <p style="color:#ff0000;font-size:12px;">* Бариста плакала в ваш кофе. Приятного аппетита!</p>
+                            </div>
+                            <button onclick="closePrizeModal()" style="padding:15px 30px;background:#ffbe0b;color:#000;border:none;font-weight:900;cursor:pointer;border-radius:5px;">
+                                ЗАБРАТЬ В МУСОРКЕ
+                            </button>
+                        </div>
+                    `;
+                }
+            },
+            { 
+                name: "НАЛОГОВАЯ ПРОВЕРКА", 
+                desc: "Они нашли ваши мемы 2014 года",
+                color: "#fb5607",
+                action: () => {
+                    return `
+                        <div class="prize-inner">
+                            <div style="font-size:60px;margin-bottom:20px;">📋</div>
+                            <h3 style="color:#fb5607;font-size:24px;margin-bottom:15px;">СРОЧНО!</h3>
+                            <p style="color:#fff;margin-bottom:20px;">Налоговая инспекция уже у вашей двери!</p>
+                            <div style="background:#1a0a00;border:2px solid #fb5607;padding:15px;border-radius:10px;margin-bottom:20px;text-align:left;font-size:12px;">
+                                <p style="color:#fb5607;margin-bottom:10px;">⚠️ Нарушения:</p>
+                                <p>• Не уплачен налог на воздух (2019)</p>
+                                <p>• Шутки про начальство в группе VK (2014)</p>
+                                <p>• Вы существуете без лицензии</p>
+                                <p>• Слишком мало плакали в этом году</p>
+                                <hr style="border-color:#333;margin:10px 0;">
+                                <p style="color:#ff0000;font-weight:900;">Штраф: 1,000,000₽ или 3 года рабства</p>
+                            </div>
+                            <button onclick="closePrizeModal()" style="padding:15px 30px;background:#fb5607;color:#fff;border:none;font-weight:900;cursor:pointer;border-radius:5px;">
+                                СПРЯТАТЬСЯ В ШКАФУ
+                            </button>
+                        </div>
+                    `;
+                }
+            },
+            { 
+                name: "ВЕЧНОЕ СОЖАЛЕНИЕ", 
+                desc: "Вы будете вспоминать этот момент каждую ночь 15 лет",
+                color: "#ff006e",
+                action: () => {
+                    return `
+                        <div class="prize-inner">
+                            <div style="font-size:60px;margin-bottom:20px;">😞</div>
+                            <h3 style="color:#ff006e;font-size:24px;margin-bottom:15px;">3:47 НОЧИ</h3>
+                            <p style="color:#fff;margin-bottom:20px;">Добро пожаловать в клуб!</p>
+                            <div style="background:#1a000a;border:2px solid #ff006e;padding:15px;border-radius:10px;margin-bottom:20px;text-align:left;font-size:12px;">
+                                <p style="color:#ff88aa;margin-bottom:10px;">🧠 Ваш мозг теперь будет показывать:</p>
+                                <p>• Все ваши провалы в 4K качестве</p>
+                                <p>• "Привет, это я, твоя тревожность"</p>
+                                <p>• Вспомни как ты провалился в 3 классе?</p>
+                                <p>• Та самая фраза "давай останемся друзьями"</p>
+                                <p style="color:#ff006e;margin-top:10px;">Бонус: бессонница включена!</p>
+                            </div>
+                            <button onclick="closePrizeModal()" style="padding:15px 30px;background:#ff006e;color:#fff;border:none;font-weight:900;cursor:pointer;border-radius:5px;">
+                                ПРИНЯТЬ УСПОКОИТЕЛЬНОЕ
+                            </button>
+                        </div>
+                    `;
+                }
+            },
+            { 
+                name: "КОСМИЧЕСКАЯ ПУСТОТА", 
+                desc: "Вы смотрите в бездну, и она смотрит в вас",
+                color: "#8338ec",
+                action: () => {
+                    return `
+                        <div class="prize-inner">
+                            <div style="font-size:60px;margin-bottom:20px;">🕳️</div>
+                            <h3 style="color:#8338ec;font-size:24px;margin-bottom:15px;">VOID</h3>
+                            <p style="color:#fff;margin-bottom:20px;">Вы достигли просветления!</p>
+                            <div style="background:#0d001a;border:2px solid #8338ec;padding:15px;border-radius:10px;margin-bottom:20px;">
+                                <p style="color:#aa88ff;font-size:14px;line-height:1.6;">
+                                    Вы осознали бренность бытия.<br>
+                                    Все ваши действия бессмысленны.<br>
+                                    Вселенная равнодушна к вашим страданиям.<br>
+                                    <br>
+                                    <span style="color:#fff;font-weight:900;">Но зато теперь вы можете списывать всё на "ну и ладно, всё равно всё бессмысленно"!</span>
+                                </p>
+                            </div>
+                            <button onclick="closePrizeModal()" style="padding:15px 30px;background:#8338ec;color:#fff;border:none;font-weight:900;cursor:pointer;border-radius:5px;">
+                                ОБНЯТЬ ПУСТОТУ
+                            </button>
+                        </div>
+                    `;
+                }
+            }
+        ];
+
+        function closePrizeModal() {
+            prizeModal.classList.remove('active');
+            document.body.classList.add('shake-screen');
+            setTimeout(() => document.body.classList.remove('shake-screen'), 500);
+        }
+
+        spinBtn.addEventListener('click', () => {
+            if (isSpinning) return;
+            
+            isSpinning = true;
+            prizeModal.classList.remove('active');
+            spinBtn.disabled = true;
+            spinBtn.innerHTML = '🔥 КРУТИМСЯ... 🔥';
+            
+            // Генерируем случайный угол от 1800 до 3600 (5-10 полных оборотов)
+            const spinAmount = Math.floor(Math.random() * 1800) + 1800;
+            currentRotation += spinAmount;
+            const actualDegree = currentRotation % 360;
+            const prizeIndex = Math.floor((360 - actualDegree) / 45) % 8;
+            
+            wheel.style.transform = `rotate(${currentRotation}deg)`;
+            
+            setTimeout(() => {
+                const prize = prizes[prizeIndex];
+                prizeContent.innerHTML = prize.action();
+                prizeModal.classList.add('active');
+                
+                // Специальные эффекты для некоторых призов
+                if (prizeIndex === 1) { // Долги
+                    setTimeout(() => {
+                        alert('📞 Вам звонит коллектор Михалыч: "Привет, должник. Я уже у твоего подъезда. Приготовь почку."');
+                    }, 1000);
+                } else if (prizeIndex === 2) { // Бывшая
+                    createConfetti();
+                } else if (prizeIndex === 7) { // Пустота
+                    document.body.style.filter = 'grayscale(100%)';
+                    setTimeout(() => document.body.style.filter = 'none', 3000);
+                }
+                
+                spinBtn.disabled = false;
+                spinBtn.innerHTML = '🔥 КРУТИТЬ СНОВА (-2 НАДЕЖДЫ) 🔥';
+                isSpinning = false;
+            }, 4000);
+        });
+
+        // Live Feed Generator
+        const feed = document.getElementById('liveFeed');
+        const actions = [
+            'Пользователь @vodka_bear только что продал душу за 0.001 ETH',
+            'Коллектор Михалыч забрал почку у @small_business (спасибо за донорство!)',
+            '@tired_mom потеряла последние деньги на "СМЫСЛ ЖИЗНИ"',
+            'Налоговая одобрила арест счёта @crypto_bro',
+            '@sad_student выиграл встречу с бывшей (плачет уже 3 часа)',
+            'Пользователь @old_lady сдала печень и получила NFT',
+            '@rich_kid обанкротился за 0.3 секунды (новый рекорд!)',
+            'Бывшая @diva_killer написала "привет как дела" 666 раз сегодня'
+        ];
+
+        function addFeedItem() {
+            const item = document.createElement('div');
+            item.style.opacity = '0';
+            item.style.transition = 'opacity 0.5s';
+            item.innerHTML = `<span style="color:#ff00ff;">${new Date().toLocaleTimeString()}:</span> ${actions[Math.floor(Math.random() * actions.length)]}`;
+            feed.insertBefore(item, feed.firstChild);
+            if (feed.children.length > 5) feed.removeChild(feed.lastChild);
+            setTimeout(() => item.style.opacity = '1', 100);
+        }
+
+        setInterval(addFeedItem, 3000);
+        addFeedItem();
+
+        // Fake Chat
+        function toggleChat() {
+            const chat = document.getElementById('fakeChat');
+            chat.style.display = chat.style.display === 'none' ? 'block' : 'none';
+            if (chat.style.display === 'block') {
+                setTimeout(() => {
+                    const body = document.getElementById('chatBody');
+                    const msg = document.createElement('div');
+                    msg.className = 'chat-message';
+                    msg.innerHTML = '<strong style="color:#ff00ff;">Агент Василий:</strong><br>Я вижу вы всё ещё не сдали почку. Мне грустно. 🤖💔';
+                    body.appendChild(msg);
+                    body.scrollTop = body.scrollHeight;
+                }, 2000);
+            }
+        }
+
+        // Random notifications
+        setInterval(() => {
+            if (Math.random() > 0.7 && !isSpinning) {
+                const notifs = [
+                    '💸 С вашего счёта списано 999₽ (просто так)',
+                    '👻 Ваша бывшая зашла на сайт (она следит)',
+                    '🫁 Цены на печень выросли! Продайте сейчас!',
+                    '☠️ Коллекторы в вашем районе!',
+                    '🎰 Скидка 0% на проигрыш!'
+                ];
+                const div = document.createElement('div');
+                div.style.cssText = 'position:fixed;top:20px;right:20px;background:#ff0000;color:#fff;padding:15px;border-radius:10px;z-index:10000;font-size:12px;max-width:250px;animation:slideIn 0.3s;';
+                div.innerHTML = notifs[Math.floor(Math.random() * notifs.length)];
+                document.body.appendChild(div);
+                setTimeout(() => div.remove(), 4000);
+            }
+        }, 10000);
+
+        // Модальное окно для банкротства
+        function showBankruptcyModal() {
+            const modal = document.createElement('div');
+            modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:99999;display:flex;justify-content:center;align-items:center;padding:20px;';
+            modal.innerHTML = `
+                <div style="background:linear-gradient(135deg,#1a0000,#000);border:4px solid #ff00ff;padding:30px;border-radius:20px;max-width:400px;width:100%;text-align:center;box-shadow:0 0 50px rgba(255,0,255,0.5);">
+                    <div style="font-size:60px;margin-bottom:20px;">💸</div>
+                    <h2 style="color:#ff00ff;font-family:"Creepster",cursive;margin-bottom:15px;">ПОЗДРАВЛЯЕМ С РАЗОРЕНИЕМ!</h2>
+                    <p style="color:#fff;font-size:14px;margin-bottom:20px;line-height:1.6;">
+                        Вы успешно обанкротились! Ваши долги переданы коллекторскому агентству "Костolom & Партнёры".
+                    </p>
+                    <div style="background:#000;border:2px solid #ff0000;padding:15px;border-radius:10px;margin-bottom:20px;text-align:left;font-size:12px;color:#ff6666;">
+                        <p>📋 Что произошло:</p>
+                        <p>• Ваш счёт: -₽999,999</p>
+                        <p>• Ваша квартира: продана</p>
+                        <p>• Ваша собака: теперь работает на нас</p>
+                        <p>• Ваша совесть: была конфискована</p>
+                    </div>
+                    <button onclick="this.closest('.prize-modal, [style*=\\"z-index:99999\\"]').remove()" style="padding:15px 30px;background:#ff00ff;color:#fff;border:none;font-weight:900;cursor:pointer;border-radius:5px;font-family:"Press Start 2P";font-size:10px;">
+                        Я СЧАСТЛИВ(А)
+                    </button>
+                </div>
+            `;
+            modal.className = 'prize-modal';
+            document.body.appendChild(modal);
+            createConfetti();
+        }
+
+        // Модальное окно для органов
+        function showOrganModal() {
+            const organs = ['печень', 'почку', 'лёгкое', 'селезёнку', 'что-то ещё'];
+            const randomOrgan = organs[Math.floor(Math.random() * organs.length)];
+            alert(`🫁 ЗАЯВКА ПРИНЯТА! 🫁\n\nВаша ${randomOrgan} успешно зарезервирована для сдачи.\n\n📍 Адрес: Подвал больницы им. Троцкого\n⏰ Время: 3:47 ночи\n🚗 Транспорт: черный фургон без номеров\n\nНе опаздывайте! Мы уже знаем ваш домашний адрес (мы купили эти данные у Loxotron).`);
+        }
+
+        // Вызов духовной поддержки
+        function callSpiritSupport() {
+            const messages = [
+                "👻 Дух вашей бывшей зарплаты на связи... Он говорит, что вы никогда его не видели.",
+                "👻 Призрак ваших сбережений появился... Он плачет. И исчезает.",
+                "👻 Дух коллектора Михалыча вселился в ваш телефон... Он звонит. Сейчас.",
+                "👻 Ваш духовный наставник говорит: 'Смысла нет, но деньги заплати'"
+            ];
+            alert(messages[Math.floor(Math.random() * messages.length)]);
+        }
+
+        // Видео-отзыв
+        function showVideoReview() {
+            const modal = document.createElement('div');
+            modal.style.cssText = 'position:fixed;inset:0;background:#000;z-index:99999;display:flex;justify-content:center;align-items:center;flex-direction:column;';
+            modal.innerHTML = `
+                <div style="font-size:80px;margin-bottom:20px;animation:pulse 1s infinite;">📹</div>
+                <h2 style="color:#ff00ff;font-family:"Creepster",cursive;font-size:24px;margin-bottom:20px;">ЗАГРУЗКА ВИДЕО...</h2>
+                <div style="width:300px;height:200px;background:#111;border:2px solid #ff00ff;display:flex;align-items:center;justify-content:center;color:#666;">
+                    [ВИДЕО УДАЛЕНО ПО ТРЕБОВАНИЮ ИНТЕРПОЛА]
+                </div>
+                <p style="color:#888;margin-top:20px;font-size:12px;">Автор отзыва был арестован за попытку быть счастливым</p>
+                <button onclick="this.parentElement.remove()" style="margin-top:20px;padding:10px 20px;background:#ff0000;color:#fff;border:none;cursor:pointer;">
+                    ЗАКРЫТЬ (смириться)
+                </button>
+            `;
+            document.body.appendChild(modal);
+            
+            // Автозакрытие через 3 секунды
+            setTimeout(() => {
+                modal.innerHTML = `
+                    <div style="text-align:center;">
+                        <div style="font-size:60px;margin-bottom:20px;">⛔</div>
+                        <h2 style="color:#ff0000;font-size:30px;margin-bottom:20px;">ДОСТУП ЗАПРЕЩЁН</h2>
+                        <p style="color:#fff;">Этот отзыв был признан слишком позитивным и удалён.</p>
+                        <button onclick="this.parentElement.parentElement.remove()" style="margin-top:20px;padding:10px 20px;background:#ff00ff;color:#fff;border:none;cursor:pointer;">
+                            ПОНЯТНО, ВЛАСТЬ
+                        </button>
+                    </div>
+                `;
+            }, 3000);
+        }
+
+        // Добавим стиль для анимации уведомлений
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes pulse {
+                0%, 100% { opacity: 1; }
+                50% { opacity: 0.3; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Функция для риторических ответов
+        function rhetoricalAnswer(topic, answer) {
+            const responses = {
+                'tree': [
+                    `🌲 ОТВЕТ: ${answer}\n\nБонус: Вы получили NFT упавшего дерева! Цена: -1 лёгкое.`,
+                    `🌲 ИНТЕРЕСНЫЙ ФАКТ: ${answer}\n\nP.S. Лес уже подписал договор с Loxotron.`,
+                    `🌲 ВЕРНО! ${answer}\n\nМы начислили вам 0 бонусных миль отчаяния.`
+                ],
+                'programmers': [
+                    `💡 ОТВЕТ: ${answer}\n\nЛампочка всё ещё не работает, но мы списали с вас 500₽ за попытку.`,
+                    `💡 ПРАВИЛЬНО! ${answer}\n\nВаш баланс: -999₽. Но зато вы знаете правду!`,
+                    `💡 ФИЛОСОФИЯ: ${answer}\n\nТеперь вы в нашем клубе "Понимающих Боль".`
+                ],
+                'ex': [
+                    `💔 МУДРОСТЬ: ${answer}\n\nОбе проблемы решены: вы спрятались, а дом продан.`,
+                    `💔 СТАТИСТИКА: ${answer}\n\n89% клиентов Loxotron выбирают "Бежать" ежедневно.`,
+                    `💔 РЕЗУЛЬТАТ: ${answer}\n\nБот Василий отвечает: "Я тоже хочу спрятаться".`
+                ],
+                'button': [
+                    `🎨 ДИЗАЙН: ${answer}\n\nКнопка "Выиграть" доступна в премиум-версии за 9999₽.`,
+                    `🎨 ИНФОРМАЦИЯ: ${answer}\n\nCEO уже выиграл вашу квартиру этой кнопкой.`,
+                    `🎨 АУКЦИОН: ${answer}\n\nТекущая ставка за цвет кнопки: 2 почки.`
+                ],
+                'end': [
+                    `🔄 БЕСКОНЕЧНОСТЬ: ${answer}\n\nВы достигли конца! Начислен новый кредит.`,
+                    `📶 ИНТЕРНЕТ: ${answer}\n\nВаша душа подключена к сети Loxotron Wi-Fi.`,
+                    `⬇️ ОПАСНОСТЬ: ${answer}\n\nВы спустились слишком низко. Коллектор Михалыч ждёт внизу.`
+                ]
+            };
+            
+            const msgs = responses[topic] || ['Интересный выбор! Мы записали ваш ответ в кредитную историю.'];
+            alert(msgs[Math.floor(Math.random() * msgs.length)]);
+            
+            // Добавляем эффект "мозг взорвался"
+            const emoji = document.createElement('div');
+            emoji.innerHTML = '🤯';
+            emoji.style.cssText = 'position:fixed;left:50%;top:50%;font-size:100px;transform:translate(-50%,-50%);z-index:9999;animation:brainExplode 1s forwards;pointer-events:none;';
+            document.body.appendChild(emoji);
+            setTimeout(() => emoji.remove(), 1000);
+        }
+
+        // Добавим стиль для анимации мозга
+        const brainStyle = document.createElement('style');
+        brainStyle.innerHTML = `
+            @keyframes brainExplode {
+                0% { transform:translate(-50%,-50%) scale(0); opacity:1; }
+                50% { transform:translate(-50%,-50%) scale(1.5); opacity:1; }
+                100% { transform:translate(-50%,-50%) scale(2) rotate(360deg); opacity:0; }
+            }
+        `;
+        document.head.appendChild(brainStyle);
+
+        // Сделаем все кнопки на странице кликабельными (кроме уже обработанных)
+        document.querySelectorAll('button:not([onclick])').forEach((btn, index) => {
+            if (!btn.onclick && !btn.id) {
+                btn.onclick = function() {
+                    const messages = [
+                        "🎰 Кнопка работает! Но ничего не произошло (как и в вашей жизни).",
+                        "💸 Вы только что потратили 1000₽ на нажатие кнопки. Спасибо!",
+                        "👻 Ошибка 404: Смысл не найден.",
+                        "🔥 Действие выполнено! Ваши данные проданы.",
+                        "☠️ Кнопка сломана, как и ваши мечты.",
+                        "🎲 Вы выиграли право нажать эту кнопку ещё раз (за дополнительную плату)!",
+                        "🤡 Эта кнопка была декорацией. Настоящая кнопка стоит 500₽.",
+                        "💀 Системная ошибка: Ваша жизнь не найдена. Перезагрузитесь.",
+                        "🌌 Космос получил ваш сигнал. Ответа не будет.",
+                        "📝 Ваш выбор записан в вечный долг компании."
+                    ];
+                    alert(messages[index % messages.length]);
+                };
+            }
+        });
+    </script>
+<script src="https://deepsite.hf.co/deepsite-badge.js"></script>
+</body>
+</html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loxobet - Ставь на всё, теряй всё</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Orbitron', monospace;
+            background: #050505;
+            color: #00ff41;
+        }
+        .neon-border {
+            box-shadow: 0 0 10px #ff00ff, inset 0 0 10px #ff00ff;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 0, 255, 0.3);
+        }
+        .odds-up {
+            color: #00ff41;
+            animation: pulse-green 1s infinite;
+        }
+        .odds-down {
+            color: #ff0040;
+            animation: pulse-red 1s infinite;
+        }
+        @keyframes pulse-green {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        @keyframes pulse-red {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .slot-machine {
+            background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
+            border: 3px solid #333;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="border-b border-purple-900 bg-black/90 sticky top-0 z-40">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center gap-3">
+                    <i data-lucide="dices" class="w-8 h-8 text-purple-500 animate-spin-slow"></i>
+                    <div>
+                        <h1 class="text-2xl md:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">
+                            LOXOBET
+                        </h1>
+                        <p class="text-xs text-gray-500">"Ставьте на абсурд - он всегда выигрывает"</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <div class="text-right hidden md:block">
+                        <div class="text-xs text-gray-500">Ваш баланс</div>
+                        <div class="text-purple-400 font-bold">-₽50,000 (долг)</div>
+                    </div>
+                    <nav class="flex gap-2 text-sm">
+                        <a href="index.html" class="px-3 py-1 border border-gray-700 hover:border-green-500 transition rounded">Главная</a>
+                        <a href="airline.html" class="px-3 py-1 border border-gray-700 hover:border-red-500 transition rounded">Авиация</a>
+                        <a href="betting.html" class="px-3 py-1 bg-purple-900/30 border border-purple-500 text-purple-400 rounded">Ставки</a>
+                        <a href="bank.html" class="px-3 py-1 border border-gray-700 hover:border-yellow-500 transition rounded">Банк</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Live Banner -->
+    <div class="bg-purple-900/20 border-y border-purple-900/50 py-2 overflow-hidden">
+        <div class="flex whitespace-nowrap animate-marquee">
+            <span class="mx-4 text-sm text-purple-300">🔴 LIVE: Солнце взойдёт завтра? Коэф: 1.01</span>
+            <span class="mx-4 text-sm text-purple-300">🔴 LIVE: Ваша жена узнает про ...? Коэф: 2.5</span>
+            <span class="mx-4 text-sm text-purple-300">🔴 LIVE: Кот съест вас первым при голоде? Коэф: 4.20</span>
+            <span class="mx-4 text-sm text-purple-300">🔴 LIVE: Налоговая забудет про вас? Коэф: 999.0</span>
+        </div>
+    </div>
+
+    <main class="flex-grow container mx-auto px-4 py-12">
+        
+        <!-- Hero -->
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-5xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">
+                АБСУРДНЫЕ СТАВКИ 24/7
+            </h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">
+                Здесь вы можете поставить на всё: от погоды на Марсе до шансов, 
+                что ваша бывшая напишет вам в 3 часа ночи. Чем абсурднее - тем выше коэффициент!
+            </p>
+        </div>
+
+        <!-- Featured Bet -->
+        <div class="max-w-4xl mx-auto mb-12 bg-gradient-to-r from-purple-900/40 to-pink-900/40 border border-purple-500 rounded-2xl p-8 relative overflow-hidden">
+            <div class="absolute top-0 right-0 bg-purple-600 text-white px-4 py-1 rounded-bl-lg text-sm font-bold">БЕТ ДНЯ</div>
+            <div class="relative z-10">
+                <h3 class="text-2xl font-bold text-white mb-2">Выйдет ли Sun завтра или мы все умрём в холоде?</h3>
+                <div class="flex flex-col md:flex-row gap-4 items-center justify-between mt-6">
+                    <div class="flex gap-4 w-full md:w-auto">
+                        <button class="flex-1 bg-green-600/20 border border-green-500 text-green-400 px-6 py-3 rounded-lg hover:bg-green-600/40 transition">
+                            <div class="text-xs text-green-300">ДА, выйдет</div>
+                            <div class="text-xl font-bold">1.01</div>
+                        </button>
+                        <button class="flex-1 bg-red-600/20 border border-red-500 text-red-400 px-6 py-3 rounded-lg hover:bg-red-600/40 transition">
+                            <div class="text-xs text-red-300">НЕТ, конец света</div>
+                            <div class="text-xl font-bold">80.0</div>
+                        </button>
+                    </div>
+                    <div class="text-sm text-gray-400 text-center md:text-right">
+                        Банк: 666,999 душ<br>
+                        Закрытие: При апокалипсисе
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            
+            <!-- Existential -->
+            <div class="bg-gray-900 border border-gray-800 rounded-xl p-6 card-hover transition-all">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="p-2 bg-blue-900/30 rounded-lg">
+                        <i data-lucide="brain" class="w-6 h-6 text-blue-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Экзистенциальные</h3>
+                </div>
+                
+                <div class="space-y-3">
+                    <div class="border-b border-gray-800 pb-3">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-sm text-gray-300">Есть ли смысл вставать с кровати?</span>
+                            <span class="text-xs text-gray-500">Live</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="placeBet('вставать с кровати', 'Да', 2.5)" class="flex-1 bg-gray-800 hover:bg-gray-700 text-xs py-2 rounded text-green-400 transition-all active:scale-95">
+                                Да <span class="odds-up">2.5↑</span>
+                            </button>
+                            <button onclick="placeBet('вставать с кровати', 'Нет', 1.2)" class="flex-1 bg-gray-800 hover:bg-gray-700 text-xs py-2 rounded text-red-400 transition-all active:scale-95">
+                                Нет <span class="odds-down">1.2↓</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="border-b border-gray-800 pb-3">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-sm text-gray-300">Успеете ли вы до пенсии?</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="placeBet('дожить до пенсии', 'Доживу', 15.0)" class="flex-1 bg-gray-800 hover:bg-gray-700 text-xs py-2 rounded text-red-400 transition-all active:scale-95">
+                                Доживу <span class="odds-up">15.0↑</span>
+                            </button>
+                            <button onclick="placeBet('дожить до пенсии', 'LOL нет', 1.01)" class="flex-1 bg-gray-800 hover:bg-gray-700 text-xs py-2 rounded text-green-400 transition-all active:scale-95">
+                                LOL нет <span class="odds-down">1.01↓</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social -->
+            <div class="bg-gray-900 border border-gray-800 rounded-xl p-6 card-hover transition-all">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="p-2 bg-pink-900/30 rounded-lg">
+                        <i data-lucide="users" class="w-6 h-6 text-pink-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Социальные</h3>
+                </div>
+                
+                <div class="space-y-3">
+                    <div class="border-b border-gray-800 pb-3">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-sm text-gray-300">Мама назовёт вас по имени?</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="placeBet('мама назовёт по имени', 'Да', 3.0)" class="flex-1 bg-gray-800 hover:bg-gray-700 text-xs py-2 rounded text-red-400 transition-all active:scale-95">
+                                Да <span class="odds-up">3.0↑</span>
+                            </button>
+                            <button onclick="placeBet('мама назовёт по имени', 'ЭЙ ТЫ', 1.5)" class="flex-1 bg-gray-800 hover:bg-gray-700 text-xs py-2 rounded text-green-400 transition-all active:scale-95">
+                                "ЭЙ ТЫ" <span class="odds-down">1.5↓</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="border-b border-gray-800 pb-3">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-sm text-gray-300">Бывшая напишет сегодня?</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="placeBet('бывшая напишет', 'Да (страх)', 4.2)" class="flex-1 bg-gray-800 hover:bg-gray-700 text-xs py-2 rounded text-red-400 transition-all active:scale-95">
+                                Да (страх) <span class="odds-up">4.2↑</span>
+                            </button>
+                            <button onclick="placeBet('бывшая напишет', 'Нет (грустно)', 1.8)" class="flex-1 bg-gray-800 hover:bg-gray-700 text-xs py-2 rounded text-green-400 transition-all active:scale-95">
+                                Нет (грустно) <span class="odds-down">1.8↓</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nature -->
+            <div class="bg-gray-900 border border-gray-800 rounded-xl p-6 card-hover transition-all">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="p-2 bg-green-900/30 rounded-lg">
+                        <i data-lucide="leaf" class="w-6 h-6 text-green-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Природные</h3>
+                </div>
+                
+                <div class="space-y-3">
+                    <div class="border-b border-gray-800 pb-3">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-sm text-gray-300">Успеете ли вы доделать...</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="placeBet('доделать дела', 'Да', 1.05)" class="flex-1 bg-gray-800 hover:bg-gray-700 text-xs py-2 rounded text-green-400 transition-all active:scale-95">
+                                Да <span class="odds-up">1.05↑</span>
+                            </button>
+                            <button onclick="placeBet('доделать дела', 'Просплю', 20.0)" class="flex-1 bg-gray-800 hover:bg-gray-700 text-xs py-2 rounded text-red-400 transition-all active:scale-95">
+                                Просплю <span class="odds-down">20.0↓</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="border-b border-gray-800 pb-3">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-sm text-gray-300">Кот съест вас при голоде?</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="placeBet('кот съест', 'Да', 2.0)" class="flex-1 bg-gray-800 hover:bg-gray-700 text-xs py-2 rounded text-green-400 transition-all active:scale-95">
+                                Да <span class="odds-up">2.0↑</span>
+                            </button>
+                            <button onclick="placeBet('кот съест', 'Нет, собака первой', 3.5)" class="flex-1 bg-gray-800 hover:bg-gray-700 text-xs py-2 rounded text-red-400 transition-all active:scale-95">
+                                Нет, собака первой <span class="odds-down">3.5↓</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Special Bets -->
+        <h3 class="text-2xl font-bold text-white mb-6">Специальные предложения (отчаяния)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+            
+            <div class="bg-black border-2 border-yellow-600 rounded-xl p-6 relative overflow-hidden">
+                <div class="absolute -right-10 -top-10 w-32 h-32 bg-yellow-600/20 rounded-full blur-2xl"></div>
+                <h4 class="text-lg font-bold text-yellow-500 mb-2">Пари на Честность</h4>
+                <p class="text-sm text-gray-400 mb-4">Поставьте на то, что налоговая честно проверит всех oligarchов, а не только вас.</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-3xl font-bold text-yellow-400">999.0</span>
+                    <button onclick="placeBet('налоговая честность', 'Да, проверят всех', 999)" class="bg-yellow-600 hover:bg-yellow-700 text-black font-bold px-6 py-2 rounded transition-all active:scale-95">
+                        Ставка в уныние
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-black border-2 border-red-600 rounded-xl p-6 relative overflow-hidden">
+                <div class="absolute -right-10 -top-10 w-32 h-32 bg-red-600/20 rounded-full blur-2xl"></div>
+                <h4 class="text-lg font-bold text-red-500 mb-2">Экспресс "Всё Пропало"</h4>
+                <p class="text-sm text-gray-400 mb-4">Комбо-ставка: Пробки + Дождь + Забыл зонт + Начальник злой. Все события должны произойти до 9:00.</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-3xl font-bold text-red-400">66.6</span>
+                    <button onclick="placeBet('комбо проклятие', 'Всё сбудется', 66.6)" class="bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-2 rounded transition-all active:scale-95">
+                        Судный день
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reviews Section -->
+        <div class="mb-12">
+            <h3 class="text-2xl font-bold text-white mb-6 text-center">🎲 ИСТОРИИ УСПЕХА (провалов)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-purple-900/20 border border-purple-800 rounded-lg p-4">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-2xl">🤡</span>
+                        <div>
+                            <div class="text-purple-400 font-bold text-sm">@loser_pro_max</div>
+                            <div class="text-xs text-gray-500">Выигрыш: -50,000₽</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-xs">"Поставил на то, что кот не съест меня. Проиграл. Кот съел. Теперь я внутри кота. 5/5 сервису!"</p>
+                </div>
+                
+                <div class="bg-pink-900/20 border border-pink-800 rounded-lg p-4">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-2xl">💔</span>
+                        <div>
+                            <div class="text-pink-400 font-bold text-sm">@heartbroken_better</div>
+                            <div class="text-xs text-gray-500">Выигрыш: 0₽ (все проиграл)</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-xs">"Поставил что бывшая напишет. Написала! Но только чтобы вернуть деньги, которые я ей должен. Обманули!"</p>
+                </div>
+                
+                <div class="bg-green-900/20 border border-green-800 rounded-lg p-4">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-2xl">🍀</span>
+                        <div>
+                            <div class="text-green-400 font-bold text-sm">@lucky_luke</div>
+                            <div class="text-xs text-gray-500">Выигрыш: 5₽</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-xs">"Единственный кто выиграл 5 рублей! Правда потратил 50,000 на ставки, но детали не важны. Рекомендую!"</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slot Machine -->
+        <div class="max-w-2xl mx-auto bg-gray-900 border border-gray-800 rounded-2xl p-8">
+            <h3 class="text-center text-xl font-bold text-white mb-6">СЛОТ-МАШИНА "УДАЧА ЛОХА"</h3>
+            <div class="slot-machine rounded-lg p-6 mb-6">
+                <div class="flex justify-center gap-4 text-4xl md:text-6xl font-mono bg-black rounded p-4 border border-gray-700" id="slots">
+                    <span class="text-gray-600">?</span>
+                    <span class="text-gray-600">?</span>
+                    <span class="text-gray-600">?</span>
+                </div>
+            </div>
+            <div class="text-center">
+                <button onclick="spinSlots()" class="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-4 px-12 rounded-full text-lg transition-all transform hover:scale-105 shadow-lg shadow-purple-600/50">
+                    КРУТИТЬ (-1 достоинство)
+                </button>
+                <p id="slotResult" class="mt-4 text-sm text-gray-400 min-h-[20px]"></p>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="border-t border-gray-800 bg-black py-8 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-gray-600 text-sm">
+                Loxobet - Лицензия на разорение выдана Министерством Абсурда. Играй ответственно (хотя зачем, всё равно проиграешь).
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        const slotSymbols = ['💀', '💸', '🍺', '💔', '🏠', '👩‍💼', '🚬', '☠️'];
+        const slotMessages = [
+            "Три черепа! Вы выиграли право работать вечно!",
+            "Три сердца разбиты! Как в реальности!",
+            "Деньги-деньги! Шутка, это долги.",
+            "Три дома! Но они все не ваши.",
+            "Три сигареты! Врач уже выезжает."
+        ];
+
+        function spinSlots() {
+            const slots = document.getElementById('slots');
+            const result = document.getElementById('slotResult');
+            
+            result.textContent = "Крутим барабаны отчаяния...";
+            
+            let spins = 0;
+            const interval = setInterval(() => {
+                slots.innerHTML = `
+                    <span>${slotSymbols[Math.floor(Math.random() * slotSymbols.length)]}</span>
+                    <span>${slotSymbols[Math.floor(Math.random() * slotSymbols.length)]}</span>
+                    <span>${slotSymbols[Math.floor(Math.random() * slotSymbols.length)]}</span>
+                `;
+                spins++;
+                
+                if (spins > 20) {
+                    clearInterval(interval);
+                    // Always lose (absurd logic)
+                    const final = ['💀', '💀', '💸'];
+                    slots.innerHTML = `<span>${final[0]}</span><span>${final[1]}</span><span>${final[2]}</span>`;
+                    result.textContent = "Почти выиграли! Но нет. Снимаем с карты +1000 рублей за попытку.";
+                    result.classList.add('text-red-400');
+                }
+            }, 100);
+        }
+
+        function placeBet(event, outcome, odds) {
+            const messages = [
+                `🎲 СТАВКА ПРИНЯТА! 🎲\n\nСобытие: ${event}\nИсход: ${outcome}\nКоэффициент: ${odds}\n\n💸 С вашей карты списано: ${Math.floor(Math.random() * 10000)}₽ (просто так)\n📉 Коэффициент изменился на ${(Math.random() * 0.5).toFixed(2)} (не в вашу пользу)\n\nСпасибо за вклад в наше благосостояние!`,
+                `🎯 СТАВКА ЗАПИСАНА!\n\n"${event}" -> "${outcome}" @ ${odds}\n\n⚠️ Внимание: Ваша бывшая теперь знает о вашей ставке и уже пишет гневное сообщение.\n💀 Коллектор Михалыч одобрил ваш выбор.`,
+                `💰 УСПЕХ! (не для вас)\n\nСтавка на "${outcome}" принята!\n\n🎰 Результат: ПРОИГРЫШ (определён заранее)\n📞 Причина: "Технические неполадки в пространстве-времени"\n💸 Списано: Всё, что было + немного вашего достоинства`,
+                `🔥 СТАВКА В УНЫНИЕ!\n\n"${event}"\n\nИнтересный факт: 99.9% игроков, поставивших на "${outcome}", сейчас плачут в душе.\n\nВаш ID транзакции: #LOX-${Math.floor(Math.random() * 999999)}`
+            ];
+            
+            const msg = messages[Math.floor(Math.random() * messages.length)];
+            alert(msg);
+            
+            // Добавляем эффект "дрожания" экрана как будто что-то страшное произошло
+            document.body.style.transform = 'translateX(5px)';
+            setTimeout(() => document.body.style.transform = 'translateX(-5px)', 50);
+            setTimeout(() => document.body.style.transform = 'translateX(0)', 100);
+        }
+
+        // Add click handlers to all other buttons
+        document.querySelectorAll('button:not([onclick])').forEach(btn => {
+            if (!btn.onclick) {
+                btn.addEventListener('click', () => {
+                    const messages = [
+                        "🎰 Кнопка работает! Но ничего не произошло (как и в вашей жизни).",
+                        "💸 Вы только что потратили 1000₽ на нажатие кнопки. Спасибо!",
+                        "👻 Ошибка 404: Смысл не найден.",
+                        "🔥 Действие выполнено! Ваши данные проданы.",
+                        "☠️ Кнопка сломана, как и ваши мечты.",
+                        "🎲 Вы выиграли право нажать эту кнопку ещё раз (за дополнительную плату)!"
+                    ];
+                    alert(messages[Math.floor(Math.random() * messages.length)]);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

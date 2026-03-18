@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muxosansk Airlains - Летите в пропасть со скидкой</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Orbitron', monospace;
+            background: #0a0a0a;
+            color: #e0e0e0;
+        }
+        .plane-bg {
+            background-image: url('http://static.photos/aerial/1200x630/42');
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(100%) contrast(150%) brightness(0.3);
+        }
+        .ticket-stub {
+            background: repeating-linear-gradient(
+                45deg,
+                #1a1a1a,
+                #1a1a1a 10px,
+                #2a2a2a 10px,
+                #2a2a2a 20px
+            );
+            border-left: 4px dashed #ff006e;
+        }
+        .blink {
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        .turbulence {
+            animation: shake 0.5s infinite;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(2px, 2px) rotate(1deg); }
+            50% { transform: translate(-2px, -2px) rotate(-1deg); }
+            75% { transform: translate(2px, -2px) rotate(1deg); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="border-b border-red-900 bg-black/90 sticky top-0 z-40">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center gap-3">
+                    <i data-lucide="plane" class="w-8 h-8 text-red-500 turbulence"></i>
+                    <div>
+                        <h1 class="text-2xl md:text-3xl font-black text-red-500 tracking-tighter">
+                            MUXOSANSK<span class="text-white">AIRLAINS</span>
+                        </h1>
+                        <p class="text-xs text-gray-500">"Летим выше, падаем быстрее"</p>
+                    </div>
+                </div>
+                
+                <nav class="flex flex-wrap gap-2 text-sm">
+                    <a href="index.html" class="px-3 py-1 border border-gray-700 hover:border-green-500 transition rounded">Главная</a>
+                    <a href="airline.html" class="px-3 py-1 bg-red-900/30 border border-red-500 text-red-400 rounded">Авиация</a>
+                    <a href="betting.html" class="px-3 py-1 border border-gray-700 hover:border-purple-500 transition rounded">Ставки</a>
+                    <a href="bank.html" class="px-3 py-1 border border-gray-700 hover:border-yellow-500 transition rounded">Банк</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <div class="plane-bg h-64 flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-black"></div>
+        <div class="relative z-10 text-center px-4">
+            <h2 class="text-4xl md:text-6xl font-black text-white mb-2 drop-shadow-lg">Авиакомпания №1</h2>
+            <p class="text-red-400 text-lg blink">⚠️ ВЫЖИВАЕМОСТЬ РЕЙСОВ: 23% ⚠️</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-4 py-12">
+        
+        <!-- Warning Banner -->
+        <div class="bg-yellow-900/20 border border-yellow-600 p-4 rounded-lg mb-8 flex items-center gap-4">
+            <i data-lucide="alert-triangle" class="w-8 h-8 text-yellow-500 flex-shrink-0"></i>
+            <div>
+                <h3 class="font-bold text-yellow-500">ВАЖНАЯ ИНФОРМАЦИЯ</h3>
+                <p class="text-sm text-yellow-200/70">
+                    В связи с нехваткой топлива (мы продали его для покупки NFT), 
+                    все рейсы теперь работают на энергии пассажирских слёз. 
+                    Пожалуйста, плачьте при посадке.
+                </p>
+            </div>
+        </div>
+
+        <!-- Booking Form -->
+        <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 md:p-8 mb-12">
+            <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2">
+                <i data-lucide="ticket" class="text-red-500"></i>
+                Бронирование билета в неизвестность
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                <div class="space-y-2">
+                    <label class="text-xs text-gray-500">Откуда (печаль)</label>
+                    <select class="w-full bg-black border border-gray-700 rounded p-3 text-white focus:border-red-500 focus:outline-none">
+                        <option>Ваше Уныние</option>
+                        <option>Город Разочарований</option>
+                        <option>Посёлок Потерянных Надежд</option>
+                        <option>Мама в деревне</option>
+                    </select>
+                </div>
+                
+                <div class="space-y-2">
+                    <label class="text-xs text-gray-500">Куда (отчаяние)</label>
+                    <select class="w-full bg-black border border-gray-700 rounded p-3 text-white focus:border-red-500 focus:outline-none">
+                        <option>Мордор (туда и обратно)</option>
+                        <option>Сон Без Сновидений</option>
+                        <option>Ад 2-й круг (эконом)</option>
+                        <option>Работа в пятницу вечером</option>
+                        <option>Ваша Тревожность</option>
+                    </select>
+                </div>
+                
+                <div class="space-y-2">
+                    <label class="text-xs text-gray-500">Дата вылета</label>
+                    <input type="date" class="w-full bg-black border border-gray-700 rounded p-3 text-white focus:border-red-500 focus:outline-none" value="2024-12-31">
+                </div>
+                
+                <div class="space-y-2">
+                    <label class="text-xs text-gray-500">Пассажиры (души)</label>
+                    <select class="w-full bg-black border border-gray-700 rounded p-3 text-white focus:border-red-500 focus:outline-none">
+                        <option>1 душа</option>
+                        <option>2 души (+печень)</option>
+                        <option>Семья (скидка на кремацию)</option>
+                        <option>Только кот (приоритетная посадка)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-4 items-center justify-between bg-black/50 p-4 rounded-lg border border-red-900/30">
+                <div class="text-sm text-gray-400">
+                    <span class="text-red-500 font-bold">Итого:</span> 3 почки + 1 нервный срыв
+                </div>
+                <button onclick="bookFlight()" class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-8 rounded-lg transition-all w-full md:w-auto flex items-center justify-center gap-2">
+                    <i data-lucide="plane-takeoff"></i>
+                    ЗАБРОНИРОВАТЬ ПОЛЁТ
+                </button>
+            </div>
+        </div>
+
+        <!-- Popular Destinations -->
+        <h3 class="text-2xl font-bold text-white mb-6">Популярные направления (смерти)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            
+            <div class="group bg-gray-900 border border-gray-800 rounded-xl overflow-hidden hover:border-red-500 transition-all">
+                <div class="h-48 bg-gradient-to-br from-gray-800 to-black flex items-center justify-center relative">
+                    <i data-lucide="cloud-fog" class="w-16 h-16 text-gray-600"></i>
+                    <div class="absolute top-2 right-2 bg-red-600 text-white text-xs px-2 py-1 rounded">HOT</div>
+                </div>
+                <div class="p-6">
+                    <h4 class="text-xl font-bold text-white mb-2">Экзистенциальная Пустота</h4>
+                    <p class="text-sm text-gray-500 mb-4">Прямой рейс в ваши кошмары. Без багажа (вы и так ничего не значите).</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-red-400 font-bold">от 1 смысла жизни</span>
+                        <button onclick="showDestinationDetails('Пустота')" class="text-sm text-gray-400 hover:text-white border border-gray-600 px-3 py-1 rounded hover:border-red-500 transition">Подробнее →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="group bg-gray-900 border border-gray-800 rounded-xl overflow-hidden hover:border-purple-500 transition-all">
+                <div class="h-48 bg-gradient-to-br from-purple-900 to-black flex items-center justify-center">
+                    <i data-lucide="ghost" class="w-16 h-16 text-purple-600"></i>
+                </div>
+                <div class="p-6">
+                    <h4 class="text-xl font-bold text-white mb-2">Семейный Ужин</h4>
+                    <p class="text-sm text-gray-500 mb-4">Встреча с родителями, где они спросят про твою личную жизнь и зарплату.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-purple-400 font-bold">от 5 нервных клеток</span>
+                        <button onclick="showDestinationDetails('Семья')" class="text-sm text-gray-400 hover:text-white border border-gray-600 px-3 py-1 rounded hover:border-purple-500 transition">Подробнее →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="group bg-gray-900 border border-gray-800 rounded-xl overflow-hidden hover:border-green-500 transition-all">
+                <div class="h-48 bg-gradient-to-br from-green-900 to-black flex items-center justify-center">
+                    <i data-lucide="briefcase" class="w-16 h-16 text-green-600"></i>
+                </div>
+                <div class="p-6">
+                    <h4 class="text-xl font-bold text-white mb-2">Рабочий Понедельник</h4>
+                    <p class="text-sm text-gray-500 mb-4">Ранний рейс в ад офисной жизни. Включён бесплатный стресс.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-green-400 font-bold">от ∞ отчаяния</span>
+                        <button onclick="showDestinationDetails('Работа')" class="text-sm text-gray-400 hover:text-white border border-gray-600 px-3 py-1 rounded hover:border-green-500 transition">Подробнее →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- New Destinations Row -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            
+            <div class="group bg-gray-900 border border-gray-800 rounded-xl overflow-hidden hover:border-orange-500 transition-all">
+                <div class="h-48 bg-gradient-to-br from-orange-900 to-black flex items-center justify-center relative">
+                    <i data-lucide="flame" class="w-16 h-16 text-orange-600"></i>
+                    <div class="absolute top-2 left-2 bg-orange-600 text-white text-xs px-2 py-1 rounded">🔥 АКЦИЯ</div>
+                </div>
+                <div class="p-6">
+                    <h4 class="text-xl font-bold text-white mb-2">Адский Офис Open Space</h4>
+                    <p class="text-sm text-gray-500 mb-4">Полёт без пересадок прямо в кубicle с видом на стену. Коллеги уже там.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-orange-400 font-bold">от 1 рассудка/мес</span>
+                        <button onclick="showDestinationDetails('Офис')" class="text-sm text-gray-400 hover:text-white border border-gray-600 px-3 py-1 rounded hover:border-orange-500 transition">Подробнее →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="group bg-gray-900 border border-gray-800 rounded-xl overflow-hidden hover:border-blue-500 transition-all">
+                <div class="h-48 bg-gradient-to-br from-blue-900 to-black flex items-center justify-center">
+                    <i data-lucide="droplets" class="w-16 h-16 text-blue-600"></i>
+                </div>
+                <div class="p-6">
+                    <h4 class="text-xl font-bold text-white mb-2">Плач в Душе (2 недели)</h4>
+                    <p class="text-sm text-gray-500 mb-4">All-inclusive тур с бесконечным питанием (только слёзы). Wi-Fi отсутствует.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-blue-400 font-bold">от 0 достоинства</span>
+                        <button onclick="showDestinationDetails('Душ')" class="text-sm text-gray-400 hover:text-white border border-gray-600 px-3 py-1 rounded hover:border-blue-500 transition">Подробнее →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="group bg-gray-900 border border-gray-800 rounded-xl overflow-hidden hover:border-yellow-500 transition-all">
+                <div class="h-48 bg-gradient-to-br from-yellow-900 to-black flex items-center justify-center">
+                    <i data-lucide="wallet" class="w-16 h-16 text-yellow-600"></i>
+                </div>
+                <div class="p-6">
+                    <h4 class="text-xl font-bold text-white mb-2">Дно Бюджета</h4>
+                    <p class="text-sm text-gray-500 mb-4">Экстремальный тур за 5 дней до зарплаты. Питание: дошик и воздух.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-yellow-400 font-bold">от -999₽</span>
+                        <button onclick="showDestinationDetails('Дно')" class="text-sm text-gray-400 hover:text-white border border-gray-600 px-3 py-1 rounded hover:border-yellow-500 transition">Подробнее →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flight Status -->
+        <div class="bg-black border-2 border-red-900 rounded-xl p-6">
+            <h3 class="text-xl font-bold text-red-500 mb-4 flex items-center gap-2">
+                <i data-lucide="radar"></i>
+                Статус рейсов (в реальном времени)
+            </h3>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                    <thead class="border-b border-gray-800 text-gray-500">
+                        <tr>
+                            <th class="text-left p-3">Рейс</th>
+                            <th class="text-left p-3">Направление</th>
+                            <th class="text-left p-3">Время</th>
+                            <th class="text-left p-3">Статус</th>
+                            <th class="text-left p-3">Выжившие</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-300">
+                        <tr class="border-b border-gray-900 hover:bg-gray-900/50">
+                            <td class="p-3 font-mono">MX-666</td>
+                            <td class="p-3">В Разочарование</td>
+                            <td class="p-3 text-red-400">Задержан навсегда</td>
+                            <td class="p-3"><span class="text-red-500">🔥 ГОРИТ</span></td>
+                            <td class="p-3">0/120</td>
+                        </tr>
+                        <tr class="border-b border-gray-900 hover:bg-gray-900/50">
+                            <td class="p-3 font-mono">MX-001</td>
+                            <td class="p-3">К Бывшей</td>
+                            <td class="p-3">03:00 Ночи</td>
+                            <td class="p-3"><span class="text-yellow-500">⚠️ Турбулентность</span></td>
+                            <td class="p-3">3/180 (плохо)</td>
+                        </tr>
+                        <tr class="border-b border-gray-900 hover:bg-gray-900/50">
+                            <td class="p-3 font-mono">MX-404</td>
+                            <td class="p-3">Смысл Жизни</td>
+                            <td class="p-3">--:--</td>
+                            <td class="p-3"><span class="text-gray-500">Не найден</span></td>
+                            <td class="p-3">NULL</td>
+                        </tr>
+                        <tr class="border-b border-gray-900 hover:bg-gray-900/50">
+                            <td class="p-3 font-mono">MX-007</td>
+                            <td class="p-3">На Дно</td>
+                            <td class="p-3">Вечно</td>
+                            <td class="p-3"><span class="text-purple-500">🍸 Только бизнес-класс</span></td>
+                            <td class="p-3">Пилот пьёт</td>
+                        </tr>
+                        <tr class="border-b border-gray-900 hover:bg-gray-900/50">
+                            <td class="p-3 font-mono">MX-911</td>
+                            <td class="p-3">От Мамы (срочно)</td>
+                            <td class="p-3 text-red-400">Уже приземлился</td>
+                            <td class="p-3"><span class="text-orange-500">📱 47 пропущенных</span></td>
+                            <td class="p-3">Морально 0</td>
+                        </tr>
+                        <tr class="border-b border-gray-900 hover:bg-gray-900/50">
+                            <td class="p-3 font-mono">MX-000</td>
+                            <td class="p-3">Налоговая Инспекция</td>
+                            <td class="p-3 text-green-400">Рейс отменён (шутка)</td>
+                            <td class="p-3"><span class="text-red-600 font-bold">🚨 УЖЕ У ДВЕРИ</span></td>
+                            <td class="p-3">Все плачут</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Services -->
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="ticket-stub p-6 rounded-r-xl">
+                <h4 class="text-lg font-bold text-white mb-3">Дополнительные услуги</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li class="flex items-center gap-2">
+                        <i data-lucide="check" class="w-4 h-4 text-red-500"></i>
+                        Экстренная посадка в чистом поле (+1 страх)
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i data-lucide="check" class="w-4 h-4 text-red-500"></i>
+                        Питание: недоеденный бутерброд соседа
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i data-lucide="check" class="w-4 h-4 text-red-500"></i>
+                        Дополнительный багаж (продано)
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i data-lucide="check" class="w-4 h-4 text-red-500"></i>
+                        Место у туалета (аромат включён)
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="bg-gradient-to-r from-red-900/20 to-black border border-red-900/50 p-6 rounded-xl">
+                <h4 class="text-lg font-bold text-red-400 mb-3">Программа лояльности "Мученик"</h4>
+                <p class="text-sm text-gray-400 mb-4">
+                    Накапливайте мили боли с каждым рейсом. После 10 полётов 
+                    получите бесплатную кремацию при авиакатастрофе!
+                </p>
+                <div class="w-full bg-gray-800 rounded-full h-2 mb-2">
+                    <div class="bg-red-600 h-2 rounded-full" style="width: 69%"></div>
+                </div>
+                <p class="text-xs text-gray-500">Ваш статус: "Почти Выжил" (69/100 миль боли)</p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <!-- Reviews Section -->
+    <div class="container mx-auto px-4 py-12 border-t border-gray-800 mt-12">
+        <h3 class="text-2xl font-bold text-white mb-8 text-center">✈️ ОТЗЫВЫ ПАССАЖИРОВ (выживших)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-red-900/20 border border-red-800 rounded-lg p-4">
+                <div class="flex items-center gap-2 mb-3">
+                    <div class="w-10 h-10 bg-red-800 rounded-full flex items-center justify-center">😱</div>
+                    <div>
+                        <div class="text-red-400 font-bold text-sm">@survivor_666</div>
+                        <div class="text-xs text-red-600">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="text-gray-400 text-sm">"Рейс MX-666 был просто огненным! Буквально. Мы горели, но стюардесса успела продать мне страховку перед тем как выпрыгнуть."</p>
+            </div>
+            
+            <div class="bg-purple-900/20 border border-purple-800 rounded-lg p-4">
+                <div class="flex items-center gap-2 mb-3">
+                    <div class="w-10 h-10 bg-purple-800 rounded-full flex items-center justify-center">🤢</div>
+                    <div>
+                        <div class="text-purple-400 font-bold text-sm">@turbulence_king</div>
+                        <div class="text-xs text-purple-600">⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="text-gray-400 text-sm">"Турбулентность была такой сильной, что я потерял сознание и пришёл в себя уже на работе в понедельник. Экономия на такси!"</p>
+            </div>
+            
+            <div class="bg-green-900/20 border border-green-800 rounded-lg p-4">
+                <div class="flex items-center gap-2 mb-3">
+                    <div class="w-10 h-10 bg-green-800 rounded-full flex items-center justify-center">💼</div>
+                    <div>
+                        <div class="text-green-400 font-bold text-sm">@businessman_lol</div>
+                        <div class="text-xs text-green-600">⭐ (вынужденная)</div>
+                    </div>
+                </div>
+                <p class="text-gray-400 text-sm">"Мой багаж отправился в Мордор, а я в Сочи. Но зато я получил компенсацию! (Билет в психдиспансер)"</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="border-t border-gray-800 bg-black py-8 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-gray-600 text-sm">
+                Muxosansk Airlains - Часть Loxotron Corp. Все рейсы нерегулярные. Пассажиры несут ответственность за собственную панику.
+            </p>
+            <p class="text-gray-700 text-xs mt-2">
+                * По статистике 97% наших пассажиров рекомендуют нас своим врагам. Остальные 3% не выжили.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        function bookFlight() {
+            const alerts = [
+                "Рейс забронирован! Ваш паспорт будет конфискован при посадке.",
+                "Успех! Мы уже продали ваши данные третьим лицам.",
+                "Билет оформлен! Пожалуйста, подпишите отказ от почек у стойки регистрации.",
+                "Бронирование подтверждено! Пилот в депрессии, но это нормально.",
+                "Отлично! Ваш багаж уже потерян (мы его даже не принимали, но как-то потеряли).",
+                "Успех! Вы автоматически записаны в программу 'Мученик' премиум-класса."
+            ];
+            alert(alerts[Math.floor(Math.random() * alerts.length)]);
+        }
+
+        function showDestinationDetails(destination) {
+            const details = {
+                'Пустота': {
+                    price: '1 смысл жизни + 2 иллюзии',
+                    duration: 'Вечность (или пока не надоест)',
+                    baggage: 'Только багаж душевных травм (бесплатно)',
+                    food: 'Воздух и отчаяние',
+                    warning: '⚠️ Возвратного билета нет (как и смысла)'
+                },
+                'Семья': {
+                    price: '5 нервных клеток + 1 психолог',
+                    duration: 'От 3 часов до бесконечности',
+                    baggage: 'Ваши провалы (вес неограничен)',
+                    food: 'Суп с маминым вопросом "когда внуки?"',
+                    warning: '⚠️ Возможны побочные эффекты: кризис, плач, желание исчезнуть'
+                },
+                'Работа': {
+                    price: '∞ отчаяния + ежедневная плата душой',
+                    duration: 'Пожизненная пытка',
+                    baggage: 'Амбиции (будут разбиты при посадке)',
+                    food: 'Холодный кофе и унижение',
+                    warning: '⚠️ Рейс задерживается каждый день на 9 часов'
+                },
+                'Офис': {
+                    price: '1 рассудок/мес или душа при поступлении',
+                    duration: 'От 9:00 до никогда (переработки)',
+                    baggage: 'Надежды (будут изъяты на входе)',
+                    food: 'Пицца за счёт увольненного коллеги',
+                    warning: '⚠️ Опасность: Scrum, Agile, и "быстрое созвончик"'
+                },
+                'Душ': {
+                    price: '0 достоинства (уже у вас изъято)',
+                    duration: '2-3 часа или пока не закончится горячая вода',
+                    baggage: 'Запрет на вход с телефоном (иначе утонет)',
+                    food: 'Смесь слёз и шампуня "Против Выпадения"',
+                    warning: '⚠️ Возможен побочный эффект: озарение или глубокий сон на полу'
+                },
+                'Дно': {
+                    price: '-999₽ (мы вам должны, но нет)',
+                    duration: '5-7 дней до чуда (зарплаты)',
+                    baggage: 'Только пустые пакеты доширака',
+                    food: 'Вода из-под крана + мечты о шаурме',
+                    warning: '⚠️ Риск: можете привыкнуть и не хотеть улетать'
+                }
+            };
+            
+            const d = details[destination];
+            if (d) {
+                alert(`📍 ${destination.toUpperCase()}\n\n💰 Цена: ${d.price}\n⏰ Длительность: ${d.duration}\n🎒 Багаж: ${d.baggage}\n🍽️ Питание: ${d.food}\n\n${d.warning}\n\nНажмите OK для немедленной регистрации (отмена невозможна).`);
+            } else {
+                alert(`📍 ${destination.toUpperCase()}\n\nК сожалению, информация о направлении "${destination}" засекречена.\nВозможно, вы слишком счастливы для этого рейса.\nПопробуйте полететь в Пустоту.`);
+            }
+        }
+    </script>
+</body>
+</html>

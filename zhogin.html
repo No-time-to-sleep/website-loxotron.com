@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЖОГИН ДРОП — единственный скин, который смотрит в ответ</title>
+    <meta name="description" content="Пародийная крутилка кейсов. Внутри только Жогин. Жогин один, кейсы одинаковые, шанс дропа 100%.">
+    <meta property="og:title" content="ЖОГИН ДРОП">
+    <meta property="og:description" content="Крути кейс. Выбивай Жогина. Отпускай Жогина. Он вернётся к ужину.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="zhogin.jpg">
+    <link rel="icon" type="image/png" href="zhogin-favicon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rubik:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --acid: #b6ff2e;
+            --acid-soft: #e9ffc0;
+            --punch: #ff2e88;
+            --ink: #060809;
+            --panel: #0a0e10;
+            --line: rgba(255, 255, 255, 0.09);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Rubik', system-ui, -apple-system, sans-serif;
+            background: var(--ink);
+            color: #e9f1ea;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background:
+                radial-gradient(700px 520px at 12% -8%, rgba(182, 255, 46, 0.10), transparent 65%),
+                radial-gradient(620px 480px at 96% 4%, rgba(255, 46, 136, 0.08), transparent 65%),
+                linear-gradient(rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+            background-size: auto, auto, 52px 52px, 52px 52px;
+            mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
+        }
+
+        ::selection {
+            background: var(--acid);
+            color: #050705;
+        }
+
+        .font-display {
+            font-family: 'Orbitron', monospace;
+            letter-spacing: -0.02em;
+        }
+
+        .acid {
+            color: var(--acid);
+        }
+
+        .text-balance {
+            text-wrap: balance;
+        }
+
+        section[id] {
+            scroll-margin-top: 128px;
+        }
+
+        .panel {
+            border: 1px solid var(--line);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.032), rgba(255, 255, 255, 0.012));
+        }
+
+        .navlink {
+            padding: 0.5rem 0.72rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 0.5rem;
+            font-size: 0.68rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.56);
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
+            white-space: nowrap;
+        }
+
+        .navlink:hover {
+            color: var(--acid);
+            border-color: rgba(182, 255, 46, 0.45);
+        }
+
+        .navlink.active {
+            background: var(--acid);
+            color: #050705;
+            border-color: var(--acid);
+            font-weight: 700;
+        }
+
+        .btn-acid {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            background: var(--acid);
+            color: #050705;
+            border: 1px solid var(--acid);
+            box-shadow: 0 12px 40px rgba(182, 255, 46, 0.16);
+            transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+        }
+
+        .btn-acid:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 50px rgba(182, 255, 46, 0.28);
+            filter: brightness(1.04);
+        }
+
+        .btn-acid:disabled {
+            cursor: wait;
+            filter: grayscale(0.35) brightness(0.8);
+            transform: none;
+        }
+
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #fff;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
+        }
+
+        .btn-ghost:hover {
+            color: var(--acid);
+            border-color: rgba(182, 255, 46, 0.55);
+            background: rgba(182, 255, 46, 0.05);
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--acid);
+            outline-offset: 2px;
+        }
+
+        .marquee {
+            overflow: hidden;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            background: #070a0b;
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 46s linear infinite;
+        }
+
+        .marquee:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        .marquee-group {
+            display: flex;
+            align-items: center;
+            gap: 2.6rem;
+            padding: 0.62rem 2.6rem 0.62rem 0;
+            white-space: nowrap;
+        }
+
+        .marquee-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.68rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.46);
+        }
+
+        .marquee-item::before {
+            content: "";
+            width: 0.38rem;
+            height: 0.38rem;
+            border-radius: 999px;
+            background: var(--acid);
+            box-shadow: 0 0 10px var(--acid);
+            flex: none;
+        }
+
+        @keyframes marquee {
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        .hero-card {
+            position: relative;
+            border: 1px solid rgba(182, 255, 46, 0.38);
+            background: #0a0d0f;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6), 0 0 70px rgba(182, 255, 46, 0.07);
+            transform: rotate(1.6deg);
+            transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .hero-card:hover {
+            transform: rotate(0deg);
+        }
+
+        .hero-card::before {
+            content: "";
+            position: absolute;
+            inset: -9px;
+            border: 1px solid rgba(182, 255, 46, 0.16);
+            pointer-events: none;
+        }
+
+        .hero-card img {
+            transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .hero-photo {
+            position: relative;
+        }
+
+        .hero-photo::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(to left, rgba(10, 13, 15, 0.98) 0%, rgba(10, 13, 15, 0.55) 9%, rgba(10, 13, 15, 0) 24%);
+        }
+
+        .hero-card:hover img {
+            transform: scale(1.035);
+        }
+
+        .sticker {
+            position: absolute;
+            top: 3.4rem;
+            right: -1.1rem;
+            transform: rotate(5deg);
+            background: var(--punch);
+            color: #fff;
+            border: 2px solid #fff;
+            padding: 0.42rem 0.7rem;
+            font-family: 'Orbitron', monospace;
+            font-size: 0.6rem;
+            font-weight: 900;
+            letter-spacing: 0.16em;
+            box-shadow: 0 10px 35px rgba(255, 46, 136, 0.45);
+            z-index: 5;
+        }
+
+        .hero-watermark {
+            position: absolute;
+            right: -14%;
+            top: -16%;
+            width: 78%;
+            opacity: 0.055;
+            filter: grayscale(1) contrast(1.25);
+            pointer-events: none;
+            mask-image: radial-gradient(circle at 55% 40%, #000 20%, transparent 72%);
+            -webkit-mask-image: radial-gradient(circle at 55% 40%, #000 20%, transparent 72%);
+        }
+
+        .case-card {
+            position: relative;
+            text-align: left;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: #0a0e10;
+            transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+            overflow: hidden;
+        }
+
+        .case-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.28);
+        }
+
+        .case-card.active {
+            border-color: var(--acid);
+            box-shadow: 0 0 0 1px var(--acid), 0 22px 60px rgba(182, 255, 46, 0.1);
+        }
+
+        .case-img {
+            position: relative;
+            height: 188px;
+            overflow: hidden;
+        }
+
+        .case-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 8%;
+            transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .case-card:hover .case-img img {
+            transform: scale(1.05);
+        }
+
+        .case-school .case-img img {
+            filter: saturate(0.85) contrast(1.06);
+        }
+
+        .case-umbrella .case-img img {
+            filter: hue-rotate(190deg) saturate(1.18);
+        }
+
+        .case-grandma .case-img img {
+            filter: sepia(0.55) contrast(1.06) saturate(0.9);
+        }
+
+        .case-check {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .case-card.active .case-check {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .reel-viewport {
+            position: relative;
+            height: 196px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            background:
+                radial-gradient(420px 160px at 50% 50%, rgba(182, 255, 46, 0.06), transparent 75%),
+                #080b0d;
+            mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+        }
+
+        .reel-strip {
+            position: absolute;
+            top: 14px;
+            left: 0;
+            display: flex;
+            gap: 12px;
+            will-change: transform;
+        }
+
+        .reel-card {
+            width: 128px;
+            flex: 0 0 128px;
+            padding: 7px;
+            border: 1px solid var(--rarity);
+            border-radius: 10px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.01));
+            box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.25);
+        }
+
+        .reel-img {
+            height: 94px;
+            overflow: hidden;
+            border-radius: 6px;
+            background: #111;
+        }
+
+        .reel-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 22%;
+        }
+
+        .reel-name {
+            height: 27px;
+            margin-top: 7px;
+            overflow: hidden;
+            font-size: 10px;
+            font-weight: 600;
+            line-height: 1.3;
+            color: #fff;
+        }
+
+        .reel-rarity {
+            margin-top: 3px;
+            font-size: 8px;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .reel-pointer {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            z-index: 4;
+            width: 2px;
+            transform: translateX(-50%);
+            background: linear-gradient(to bottom, transparent, var(--acid) 18%, var(--acid) 82%, transparent);
+            box-shadow: 0 0 22px rgba(182, 255, 46, 0.9);
+        }
+
+        .reel-pointer::before,
+        .reel-pointer::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 9px solid transparent;
+            border-right: 9px solid transparent;
+        }
+
+        .reel-pointer::before {
+            top: -1px;
+            border-top: 12px solid var(--acid);
+        }
+
+        .reel-pointer::after {
+            bottom: -1px;
+            border-bottom: 12px solid var(--acid);
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            background: rgba(3, 5, 4, 0.84);
+            backdrop-filter: blur(10px);
+        }
+
+        .modal.hidden {
+            display: none;
+        }
+
+        .modal-card {
+            position: relative;
+            width: 100%;
+            max-width: 26rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(182, 255, 46, 0.42);
+            border-radius: 1.25rem;
+            background: #0a0e10;
+            box-shadow: 0 0 90px rgba(182, 255, 46, 0.1), 0 30px 80px rgba(0, 0, 0, 0.65);
+            animation: modalIn 0.34s cubic-bezier(0.2, 0.9, 0.2, 1);
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: translateY(18px) scale(0.965);
+            }
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .inv-card {
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 0.75rem;
+            background: #0a0e10;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .inv-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(182, 255, 46, 0.35);
+        }
+
+        .inv-special {
+            border-color: rgba(182, 255, 46, 0.6);
+            box-shadow: 0 0 30px rgba(182, 255, 46, 0.12);
+        }
+
+        .inv-card img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            object-position: center 22%;
+        }
+
+        .captcha-cell {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1;
+            border: 2px solid rgba(255, 255, 255, 0.12);
+            border-radius: 0.6rem;
+            background: #0a0e10;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+        .captcha-cell img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 22%;
+            filter: saturate(0.9);
+        }
+
+        .captcha-cell .tick {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(182, 255, 46, 0.3);
+            color: #050705;
+            font-size: 2rem;
+            font-weight: 900;
+            opacity: 0;
+            transition: opacity 0.15s;
+            text-shadow: 0 0 18px rgba(255, 255, 255, 0.8);
+        }
+
+        .captcha-cell.picked {
+            border-color: var(--acid);
+            box-shadow: 0 0 0 2px rgba(182, 255, 46, 0.22);
+        }
+
+        .captcha-cell.picked .tick {
+            opacity: 1;
+        }
+
+        .faq-item {
+            padding: 1rem 1.1rem;
+            border: 1px solid var(--line);
+            border-radius: 0.75rem;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .faq-item summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            cursor: pointer;
+            list-style: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-item .plus {
+            flex: none;
+            color: var(--acid);
+            font-size: 1.2rem;
+            line-height: 1;
+            transition: transform 0.2s;
+        }
+
+        .faq-item[open] .plus {
+            transform: rotate(45deg);
+        }
+
+        .chat-panel {
+            position: absolute;
+            right: 0;
+            bottom: calc(100% + 12px);
+            width: 22rem;
+            max-width: calc(100vw - 2.5rem);
+            overflow: hidden;
+            border: 1px solid rgba(182, 255, 46, 0.3);
+            border-radius: 1rem;
+            background: #0a0e10;
+            box-shadow: 0 28px 90px rgba(0, 0, 0, 0.65);
+        }
+
+        .chat-panel.hidden {
+            display: none;
+        }
+
+        .chat-messages {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            height: 13rem;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .msg {
+            max-width: 86%;
+            padding: 0.55rem 0.75rem;
+            border-radius: 0.7rem;
+            font-size: 0.78rem;
+            line-height: 1.42;
+        }
+
+        .msg.bot {
+            align-self: flex-start;
+            border: 1px solid rgba(182, 255, 46, 0.18);
+            border-bottom-left-radius: 0.2rem;
+            background: rgba(182, 255, 46, 0.07);
+            color: #dce8d7;
+        }
+
+        .msg.me {
+            align-self: flex-end;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-bottom-right-radius: 0.2rem;
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+        }
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 6.4rem;
+            z-index: 130;
+            max-width: calc(100vw - 2rem);
+            padding: 0.7rem 1rem;
+            border: 1px solid rgba(182, 255, 46, 0.4);
+            border-radius: 0.6rem;
+            background: #0b0e10;
+            color: #fff;
+            font-size: 0.8rem;
+            text-align: center;
+            opacity: 0;
+            pointer-events: none;
+            transform: translate(-50%, 18px);
+            transition: opacity 0.25s, transform 0.25s;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        .rain-img {
+            position: fixed;
+            top: -140px;
+            z-index: 120;
+            border-radius: 12px;
+            pointer-events: none;
+            box-shadow: 0 0 30px rgba(182, 255, 46, 0.35);
+            animation: rainfall linear forwards;
+        }
+
+        @keyframes rainfall {
+            to {
+                transform: translateY(118vh) rotate(var(--rot, 0deg));
+                opacity: 0.15;
+            }
+        }
+
+        kbd {
+            display: inline-block;
+            padding: 0.08rem 0.34rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-bottom-width: 2px;
+            border-radius: 0.28rem;
+            background: rgba(255, 255, 255, 0.05);
+            font-family: inherit;
+            font-size: 0.75rem;
+        }
+
+        @media (max-width: 640px) {
+            .hero-card {
+                transform: none;
+            }
+
+            .sticker {
+                left: 0.9rem;
+                right: auto;
+                top: 3.5rem;
+            }
+
+            .float-tag-left {
+                left: 0.25rem !important;
+            }
+
+            .float-tag-right {
+                right: 0.25rem !important;
+            }
+
+            #chatToggle {
+                width: 56px;
+                height: 56px;
+                padding: 3px;
+                justify-content: center;
+                border-radius: 999px;
+            }
+
+            #chatToggle img {
+                width: 48px;
+                height: 48px;
+            }
+
+            .navlink {
+                padding: 0.45rem 0.55rem;
+                font-size: 0.62rem;
+            }
+
+            .reel-card {
+                width: 112px;
+                flex-basis: 112px;
+            }
+
+            .reel-img {
+                height: 82px;
+            }
+
+            .reel-viewport {
+                height: 182px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .marquee-track,
+            .hero-card,
+            .hero-card img,
+            .reel-strip {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Шапка -->
+    <header class="sticky top-0 z-50 border-b border-white/10 bg-[#060809]/92 backdrop-blur">
+        <div class="mx-auto max-w-6xl px-4 py-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <a href="zhogin.html" class="flex items-center gap-3 group">
+                    <span class="relative inline-flex h-11 w-11 flex-none overflow-hidden rounded-full ring-2 ring-[#b6ff2e]/70">
+                        <img src="zhogin-face.jpg" alt="Жогин" class="h-full w-full object-cover object-[center_22%]">
+                    </span>
+                    <span>
+                        <span class="font-display block text-lg font-black leading-none tracking-tight text-white group-hover:text-[#b6ff2e] transition-colors">ЖОГИН ДРОП</span>
+                        <span class="mt-1 block text-[10px] uppercase tracking-[0.18em] text-white/35">департамент одного человека</span>
+                    </span>
+                </a>
+
+                <div class="flex w-full items-center justify-between gap-3 sm:w-auto sm:justify-end">
+                    <div class="hidden text-right sm:block">
+                        <div class="text-[9px] uppercase tracking-[0.16em] text-white/35">баланс</div>
+                        <div class="font-display text-sm font-bold text-[#b6ff2e]">0.00 ЖГН</div>
+                    </div>
+                    <nav class="flex w-full flex-wrap justify-end gap-1.5 sm:w-auto">
+                        <a href="index.html" class="navlink">Главная</a>
+                        <a href="airline.html" class="navlink">Авиа</a>
+                        <a href="betting.html" class="navlink">Ставки</a>
+                        <a href="bank.html" class="navlink">Банк</a>
+                        <a href="zhogin.html" class="navlink active" aria-current="page">Дроп</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Бегущая строка -->
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+            <div class="marquee-group">
+                <span class="marquee-item">Жогин сейчас стоит. Это считается событием</span>
+                <span class="marquee-item">Все кейсы одинаковые. Мы проверяли: одинаковые</span>
+                <span class="marquee-item">Курс ЖГН: 0.00. Курс Жогина: стабильный</span>
+                <span class="marquee-item">Сегодня выпало 12 408 Жогиных. Все у нас</span>
+                <span class="marquee-item">Поддержка отвечает голосом Жогина. Голос не его</span>
+                <span class="marquee-item">Жогин не продаётся. Скин Жогина продаётся. Разница юридическая</span>
+            </div>
+            <div class="marquee-group">
+                <span class="marquee-item">Жогин сейчас стоит. Это считается событием</span>
+                <span class="marquee-item">Все кейсы одинаковые. Мы проверяли: одинаковые</span>
+                <span class="marquee-item">Курс ЖГН: 0.00. Курс Жогина: стабильный</span>
+                <span class="marquee-item">Сегодня выпало 12 408 Жогиных. Все у нас</span>
+                <span class="marquee-item">Поддержка отвечает голосом Жогина. Голос не его</span>
+                <span class="marquee-item">Жогин не продаётся. Скин Жогина продаётся. Разница юридическая</span>
+            </div>
+        </div>
+    </div>
+
+    <main class="flex-grow">
+
+        <noscript>
+            <div class="mx-auto max-w-6xl px-4 pt-4">
+                <div class="rounded-xl border border-[#ff2e88]/40 bg-[#ff2e88]/10 p-4 text-sm text-white/70">
+                    Жогин не работает без JavaScript. Он и с ним не особо, но кнопки хотя бы нажимаются.
+                </div>
+            </div>
+        </noscript>
+
+        <!-- Главный экран -->
+        <section class="relative overflow-hidden">
+            <img src="zhogin.jpg" alt="" class="hero-watermark" aria-hidden="true">
+            <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
+                <div class="relative z-10">
+                    <div class="inline-flex items-center gap-2 rounded-full border border-[#b6ff2e]/30 bg-[#b6ff2e]/8 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#b6ff2e]">
+                        <span class="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-[#b6ff2e]"></span>
+                        пародия · не настоящий маркетплейс
+                    </div>
+
+                    <h1 class="font-display mt-5 text-5xl font-black leading-[0.94] text-white sm:text-6xl xl:text-7xl">
+                        ЖОГИН
+                        <span class="mt-2 block bg-gradient-to-r from-[#b6ff2e] via-[#eaffb0] to-[#b6ff2e] bg-clip-text text-transparent">ДРОП</span>
+                    </h1>
+
+                    <p class="mt-3 text-sm font-medium uppercase tracking-[0.2em] text-[#b6ff2e]/80">единственный скин, который смотрит в ответ</p>
+
+                    <p class="mt-6 max-w-xl text-[15px] leading-relaxed text-white/62">
+                        Крутилка кейсов, в которой есть один скин. Его зовут Жогин.
+                        Он уже стоит у вас за спиной. Не оборачивайтесь: он ждёт, когда вы нажмёте кнопку.
+                    </p>
+
+                    <div class="mt-8 flex flex-wrap gap-3">
+                        <a href="#cases" class="btn-acid rounded-full px-6 py-3 text-sm font-bold uppercase tracking-wide">
+                            <i data-lucide="gift" class="h-4 w-4"></i>
+                            выбрать кейс
+                        </a>
+                        <a href="#roulette" class="btn-ghost rounded-full px-6 py-3 text-sm font-semibold uppercase tracking-wide">
+                            крутить сразу
+                        </a>
+                    </div>
+                    <p class="mt-3 text-[11px] text-white/35">Списаний нет. Совесть есть. Она не участвует.</p>
+
+                    <div class="mt-9 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-4">
+                        <div class="bg-[#0a0d0f] p-4">
+                            <div class="font-display text-xl font-bold text-white">1</div>
+                            <div class="mt-1 text-[10px] uppercase tracking-[0.12em] text-white/35">Жогин в мире</div>
+                        </div>
+                        <div class="bg-[#0a0d0f] p-4">
+                            <div class="font-display text-xl font-bold text-[#b6ff2e]">100%</div>
+                            <div class="mt-1 text-[10px] uppercase tracking-[0.12em] text-white/35">шанс дропа</div>
+                        </div>
+                        <div class="bg-[#0a0d0f] p-4">
+                            <div class="font-display text-xl font-bold text-white">0.00</div>
+                            <div class="mt-1 text-[10px] uppercase tracking-[0.12em] text-white/35">средний убыток, ЖГН</div>
+                        </div>
+                        <div class="bg-[#0a0d0f] p-4">
+                            <div class="font-display text-xl font-bold text-[#ff2e88]">∞</div>
+                            <div class="mt-1 text-[10px] uppercase tracking-[0.12em] text-white/35">терпение Жогина</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative mx-auto w-full max-w-sm">
+                    <div class="absolute -inset-10 -z-10 rounded-full bg-[#b6ff2e]/10 blur-3xl"></div>
+                    <div class="absolute -left-8 top-10 -z-10 h-40 w-40 rounded-full bg-[#ff2e88]/10 blur-3xl"></div>
+
+                    <article class="hero-card">
+                        <div class="flex items-center justify-between border-b border-white/10 px-4 py-3 text-[9px] uppercase tracking-[0.16em]">
+                            <span class="text-white/40">item #001</span>
+                            <span class="text-[#b6ff2e]">factory new</span>
+                        </div>
+                        <div class="hero-photo aspect-[3/4] overflow-hidden">
+                            <img src="zhogin.jpg" alt="Жогин стоит и смотрит" class="h-full w-full object-cover object-[center_18%]">
+                        </div>
+                        <div class="flex items-end justify-between gap-4 px-4 py-4">
+                            <div>
+                                <div class="font-display text-xl font-black text-white">ЖОГИН</div>
+                                <div class="mt-1 text-[10px] text-white/38">коллекция «просто стоит»</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm font-bold text-[#b6ff2e]">0.00 ЖГН</div>
+                                <div class="text-[9px] uppercase tracking-[0.1em] text-white/35">не продаётся</div>
+                            </div>
+                        </div>
+                        <div class="sticker">НЕ ТОВАР</div>
+                    </article>
+
+                    <div class="absolute -left-4 top-1/3 rounded-md border border-white/15 bg-[#0a0e10]/95 px-3 py-2 text-[9px] uppercase tracking-[0.14em] text-white/55 shadow-xl float-tag-left">
+                        0% износ
+                    </div>
+                    <div class="absolute -right-3 bottom-24 rounded-md border border-[#b6ff2e]/30 bg-[#0a0e10]/95 px-3 py-2 text-[9px] uppercase tracking-[0.14em] text-[#b6ff2e] shadow-xl float-tag-right">
+                        проверено Жогиным
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Кейсы -->
+        <section id="cases" class="mx-auto max-w-6xl px-4 py-14">
+            <div class="max-w-2xl">
+                <div class="text-[10px] uppercase tracking-[0.22em] text-[#b6ff2e]">01 / кейсы</div>
+                <h2 class="font-display mt-3 text-3xl font-black text-white sm:text-4xl">Выбери кейс</h2>
+                <p class="mt-3 text-sm leading-relaxed text-white/55">
+                    Все три кейса содержат Жогина. Разница — в цвете рамки и в том,
+                    как вы потом объясняете себе, что выбор что-то значил.
+                </p>
+            </div>
+
+            <div class="mt-8 grid gap-4 md:grid-cols-3">
+                <button type="button" class="case-card case-school active rounded-xl" data-case="Школьный" aria-pressed="true">
+                    <div class="case-img">
+                        <img src="zhogin.jpg" alt="Кейс «Школьный» с Жогиным">
+                        <span class="absolute left-3 top-3 rounded border border-white/20 bg-black/60 px-2 py-1 text-[9px] uppercase tracking-[0.14em] text-white/70">база</span>
+                        <span class="case-check absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full bg-[#b6ff2e] text-sm font-black text-black">✓</span>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex items-center justify-between gap-3">
+                            <h3 class="font-display text-lg font-bold text-white">Школьный</h3>
+                            <span class="text-xs font-bold text-[#b6ff2e]">0.00 ЖГН</span>
+                        </div>
+                        <p class="mt-2 text-xs leading-relaxed text-white/45">Жогин в том самом виде. Фон — школа. Школа не входит в комплект.</p>
+                    </div>
+                </button>
+
+                <button type="button" class="case-card case-umbrella rounded-xl" data-case="Зонт" aria-pressed="false">
+                    <div class="case-img">
+                        <img src="zhogin.jpg" alt="Кейс «Зонт» с Жогиным">
+                        <span class="absolute left-3 top-3 rounded border border-white/20 bg-black/60 px-2 py-1 text-[9px] uppercase tracking-[0.14em] text-white/70">сыро</span>
+                        <span class="case-check absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full bg-[#b6ff2e] text-sm font-black text-black">✓</span>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex items-center justify-between gap-3">
+                            <h3 class="font-display text-lg font-bold text-white">Зонт</h3>
+                            <span class="text-xs font-bold text-[#b6ff2e]">0.00 ЖГН</span>
+                        </div>
+                        <p class="mt-2 text-xs leading-relaxed text-white/45">Жогин с зонтом. Зонта нет. Это называется «маркетинг».</p>
+                    </div>
+                </button>
+
+                <button type="button" class="case-card case-grandma rounded-xl" data-case="Бабушкин" aria-pressed="false">
+                    <div class="case-img">
+                        <img src="zhogin.jpg" alt="Кейс «Бабушкин» с Жогиным">
+                        <span class="absolute left-3 top-3 rounded border border-white/20 bg-black/60 px-2 py-1 text-[9px] uppercase tracking-[0.14em] text-white/70">тепло</span>
+                        <span class="case-check absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full bg-[#b6ff2e] text-sm font-black text-black">✓</span>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex items-center justify-between gap-3">
+                            <h3 class="font-display text-lg font-bold text-white">Бабушкин</h3>
+                            <span class="text-xs font-bold text-[#b6ff2e]">0.00 ЖГН</span>
+                        </div>
+                        <p class="mt-2 text-xs leading-relaxed text-white/45">Пахнет пельменями. Жогин говорит, что это совпадение.</p>
+                    </div>
+                </button>
+            </div>
+
+            <p class="mt-3 text-[11px] text-white/30">* Все кейсы одинаковые. Мы не хотим, чтобы вы думали, что выбора нет. Выбор есть. Он ничего не меняет.</p>
+        </section>
+
+        <!-- Рулетка -->
+        <section id="roulette" class="mx-auto max-w-6xl px-4 py-6">
+            <div class="panel overflow-hidden rounded-2xl p-4 sm:p-7">
+                <div class="flex flex-wrap items-end justify-between gap-3">
+                    <div>
+                        <div class="text-[10px] uppercase tracking-[0.22em] text-[#b6ff2e]">02 / крутилка</div>
+                        <h2 class="font-display mt-2 text-2xl font-black text-white sm:text-3xl">Крутилка Жогина</h2>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 text-[10px] uppercase tracking-[0.12em]">
+                        <span class="rounded-full border border-white/12 bg-white/5 px-3 py-1.5 text-white/55">кейс: <span id="caseLabel" class="text-white">ШКОЛЬНЫЙ</span></span>
+                        <span class="rounded-full border border-[#b6ff2e]/30 bg-[#b6ff2e]/8 px-3 py-1.5 text-[#b6ff2e]">шанс дропа: 100%</span>
+                    </div>
+                </div>
+
+                <div id="rouletteViewport" class="reel-viewport mt-6 rounded-xl" aria-label="Лента предметов">
+                    <div id="rouletteStrip" class="reel-strip"></div>
+                    <div class="reel-pointer" aria-hidden="true"></div>
+                </div>
+
+                <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-white/40">
+                    <span>Последний дроп: <span id="lastDrop" class="text-white/70" aria-live="polite">пока ничего. Жогин ждёт.</span></span>
+                    <span>Комиссия: 0.00 ЖГН + одно доверие</span>
+                </div>
+
+                <div class="mt-6 flex flex-col items-center">
+                    <button type="button" id="openCaseBtn" class="btn-acid w-full max-w-xl rounded-full px-6 py-4 text-sm font-black uppercase tracking-wide sm:text-base">
+                        ОТКРЫТЬ КЕЙС «ШКОЛЬНЫЙ» — 0.00 ЖГН
+                    </button>
+                    <p class="mt-3 text-center text-[11px] text-white/32">Нажимая кнопку, вы соглашаетесь, что Жогин уже внутри. Он согласился раньше вас.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Инвентарь -->
+        <section id="inventory" class="mx-auto max-w-6xl px-4 py-14">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <div class="text-[10px] uppercase tracking-[0.22em] text-[#b6ff2e]">03 / инвентарь</div>
+                    <h2 class="font-display mt-2 text-2xl font-black text-white sm:text-3xl">Ваши Жогины</h2>
+                    <p class="mt-2 text-sm text-white/50">
+                        У вас <span id="invCount" class="text-white">1 Жогин</span>. У Жогина тоже есть Жогин. Он хранит его у вас.
+                    </p>
+                </div>
+                <button type="button" id="clearInv" class="btn-ghost rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-wide">
+                    отпустить всех
+                </button>
+            </div>
+
+            <div id="inventoryGrid" class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"></div>
+
+            <p class="mt-3 text-[11px] text-white/30">
+                Скины Жогина — цифровые копии. Сам Жогин не входит в комплект. Он стоит рядом.
+            </p>
+        </section>
+
+        <!-- Апгрейд -->
+        <section class="mx-auto max-w-6xl px-4 py-6">
+            <div class="panel overflow-hidden rounded-2xl p-5 sm:p-8">
+                <div class="grid items-center gap-8 lg:grid-cols-[1fr_auto_1fr]">
+                    <div>
+                        <div class="text-[10px] uppercase tracking-[0.22em] text-[#b6ff2e]">04 / экономика</div>
+                        <h2 class="font-display mt-2 text-2xl font-black text-white sm:text-3xl">Апгрейд 10 → 1</h2>
+                        <p class="mt-2 max-w-md text-sm leading-relaxed text-white/50">
+                            Десять Жогиных превращаются в одного Жогина. Это называется «экономика».
+                            Никто не знает, куда деваются девять. Они не жалуются.
+                        </p>
+                        <div class="mt-4 text-xs text-white/45">В инвентаре: <span id="upgradeHave" class="font-bold text-[#b6ff2e]">1</span> <span id="upgradeWord">Жогин</span></div>
+                        <button type="button" id="upgradeBtn" class="btn-acid mt-4 rounded-full px-5 py-3 text-xs font-black uppercase tracking-wide">
+                            улучшить Жогина
+                        </button>
+                    </div>
+
+                    <div class="hidden text-3xl text-[#b6ff2e]/60 lg:block" aria-hidden="true">→</div>
+
+                    <div class="flex items-center justify-center gap-3">
+                        <div class="grid grid-cols-5 gap-1.5">
+                            <img src="zhogin-face.jpg" alt="" class="h-10 w-10 rounded object-cover object-[center_22%] ring-1 ring-white/15">
+                            <img src="zhogin-face.jpg" alt="" class="h-10 w-10 rounded object-cover object-[center_22%] ring-1 ring-white/15">
+                            <img src="zhogin-face.jpg" alt="" class="h-10 w-10 rounded object-cover object-[center_22%] ring-1 ring-white/15">
+                            <img src="zhogin-face.jpg" alt="" class="h-10 w-10 rounded object-cover object-[center_22%] ring-1 ring-white/15">
+                            <img src="zhogin-face.jpg" alt="" class="h-10 w-10 rounded object-cover object-[center_22%] ring-1 ring-white/15">
+                            <img src="zhogin-face.jpg" alt="" class="h-10 w-10 rounded object-cover object-[center_22%] ring-1 ring-white/15">
+                            <img src="zhogin-face.jpg" alt="" class="h-10 w-10 rounded object-cover object-[center_22%] ring-1 ring-white/15">
+                            <img src="zhogin-face.jpg" alt="" class="h-10 w-10 rounded object-cover object-[center_22%] ring-1 ring-white/15">
+                            <img src="zhogin-face.jpg" alt="" class="h-10 w-10 rounded object-cover object-[center_22%] ring-1 ring-white/15">
+                            <img src="zhogin-face.jpg" alt="" class="h-10 w-10 rounded object-cover object-[center_22%] ring-1 ring-white/15">
+                        </div>
+                        <div class="text-2xl text-[#b6ff2e]/60 lg:hidden" aria-hidden="true">→</div>
+                        <img src="zhogin-face.jpg" alt="Улучшенный Жогин" class="h-20 w-20 rounded-lg object-cover object-[center_22%] ring-2 ring-[#b6ff2e] shadow-[0_0_35px_rgba(182,255,46,0.25)]">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Капча -->
+        <section class="mx-auto max-w-6xl px-4 py-14">
+            <div class="grid items-start gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+                <div>
+                    <div class="text-[10px] uppercase tracking-[0.22em] text-[#b6ff2e]">05 / безопасность</div>
+                    <h2 class="font-display mt-2 text-2xl font-black text-white sm:text-3xl">Проверка на человека</h2>
+                    <p class="mt-3 max-w-md text-sm leading-relaxed text-white/50">
+                        Выберите все клетки, где есть Жогин. Подсказка: Жогин есть везде.
+                        Если вы Жогин, выберите все клетки дважды.
+                    </p>
+                    <div class="mt-5 flex flex-wrap gap-3">
+                        <button type="button" id="captchaSubmit" class="btn-acid rounded-full px-5 py-3 text-xs font-black uppercase tracking-wide">подтвердить</button>
+                        <button type="button" id="captchaReset" class="btn-ghost rounded-full px-5 py-3 text-xs font-semibold uppercase tracking-wide">сбросить</button>
+                    </div>
+                    <p id="captchaResult" class="mt-4 min-h-[44px] text-sm leading-relaxed text-[#b6ff2e]" aria-live="polite"></p>
+                </div>
+
+                <div class="mx-auto w-full max-w-sm">
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" class="captcha-cell" aria-label="Клетка с Жогиным 1"><img src="zhogin-face.jpg" alt=""><span class="tick">✓</span></button>
+                        <button type="button" class="captcha-cell" aria-label="Клетка с Жогиным 2"><img src="zhogin-face.jpg" alt=""><span class="tick">✓</span></button>
+                        <button type="button" class="captcha-cell" aria-label="Клетка с Жогиным 3"><img src="zhogin-face.jpg" alt=""><span class="tick">✓</span></button>
+                        <button type="button" class="captcha-cell" aria-label="Клетка с Жогиным 4"><img src="zhogin-face.jpg" alt=""><span class="tick">✓</span></button>
+                        <button type="button" class="captcha-cell" aria-label="Клетка с Жогиным 5"><img src="zhogin-face.jpg" alt=""><span class="tick">✓</span></button>
+                        <button type="button" class="captcha-cell" aria-label="Клетка с Жогиным 6"><img src="zhogin-face.jpg" alt=""><span class="tick">✓</span></button>
+                        <button type="button" class="captcha-cell" aria-label="Клетка с Жогиным 7"><img src="zhogin-face.jpg" alt=""><span class="tick">✓</span></button>
+                        <button type="button" class="captcha-cell" aria-label="Клетка с Жогиным 8"><img src="zhogin-face.jpg" alt=""><span class="tick">✓</span></button>
+                        <button type="button" class="captcha-cell" aria-label="Клетка с Жогиным 9"><img src="zhogin-face.jpg" alt=""><span class="tick">✓</span></button>
+                    </div>
+                    <div class="mt-2 flex items-center justify-between text-[10px] uppercase tracking-[0.12em] text-white/30">
+                        <span>9 из 9 Жогиных</span>
+                        <span>обновить нельзя</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Отзывы -->
+        <section class="mx-auto max-w-6xl px-4 py-6">
+            <div class="text-center">
+                <div class="text-[10px] uppercase tracking-[0.22em] text-[#b6ff2e]">06 / отзывы</div>
+                <h2 class="font-display mt-2 text-2xl font-black text-white sm:text-3xl">Люди пишут</h2>
+                <p class="mx-auto mt-2 max-w-xl text-sm text-white/45">Мы не платили за отзывы. Мы просто поставили Жогина рядом.</p>
+            </div>
+
+            <div class="mt-8 grid gap-4 md:grid-cols-3">
+                <article class="panel rounded-xl p-5">
+                    <div class="flex items-center gap-3">
+                        <img src="zhogin-face.jpg" alt="" class="h-10 w-10 rounded-full object-cover object-[center_22%] ring-1 ring-white/15">
+                        <div>
+                            <div class="text-sm font-semibold text-white">@pelmeni_lover</div>
+                            <div class="text-[10px] uppercase tracking-[0.1em] text-white/30">купил 14 кейсов</div>
+                        </div>
+                    </div>
+                    <div class="mt-3 text-sm text-[#b6ff2e]">★★★★★</div>
+                    <p class="mt-2 text-sm leading-relaxed text-white/55">
+                        Открыл кейс. Выпал Жогин. Открыл второй. Тот же Жогин.
+                        На третьем я понял: это не баг. Это родственник.
+                    </p>
+                </article>
+
+                <article class="panel rounded-xl p-5">
+                    <div class="flex items-center gap-3">
+                        <img src="zhogin-face.jpg" alt="" class="h-10 w-10 rounded-full object-cover object-[center_22%] ring-1 ring-white/15">
+                        <div>
+                            <div class="text-sm font-semibold text-white">Мама Жогина</div>
+                            <div class="text-[10px] uppercase tracking-[0.1em] text-white/30">поставщик пельменей</div>
+                        </div>
+                    </div>
+                    <div class="mt-3 text-sm text-[#b6ff2e]">★★★★★</div>
+                    <p class="mt-2 text-sm leading-relaxed text-white/55">
+                        Сын сказал, что он не товар. Сайт сказал, что товар.
+                        Теперь у нас дома два Жогина и один разговор.
+                    </p>
+                </article>
+
+                <article class="panel rounded-xl p-5">
+                    <div class="flex items-center gap-3">
+                        <img src="zhogin-face.jpg" alt="" class="h-10 w-10 rounded-full object-cover object-[center_22%] ring-1 ring-white/15">
+                        <div>
+                            <div class="text-sm font-semibold text-white">@zonn</div>
+                            <div class="text-[10px] uppercase tracking-[0.1em] text-white/30">зонт не вернулся</div>
+                        </div>
+                    </div>
+                    <div class="mt-3 text-sm text-[#b6ff2e]">★★★★★</div>
+                    <p class="mt-2 text-sm leading-relaxed text-white/55">
+                        Хотел нож. Получил Жогина. Нож хотя бы можно сложить.
+                        Жогин не складывается. Он просто стоит.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Вопросы -->
+        <section class="mx-auto max-w-6xl px-4 py-14">
+            <div class="text-center">
+                <div class="text-[10px] uppercase tracking-[0.22em] text-[#b6ff2e]">07 / вопросы</div>
+                <h2 class="font-display mt-2 text-2xl font-black text-white sm:text-3xl">Частые вопросы, редкие ответы</h2>
+            </div>
+
+            <div class="mt-7 grid gap-3 md:grid-cols-2">
+                <details class="faq-item" open>
+                    <summary>Это настоящие скины?<span class="plus">+</span></summary>
+                    <p class="mt-3 text-sm leading-relaxed text-white/50">Нет. Это цифровые копии Жогина. Настоящий Жогин один, и он не копируется.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Почему все кейсы стоят 0.00 ЖГН?<span class="plus">+</span></summary>
+                    <p class="mt-3 text-sm leading-relaxed text-white/50">Рынок Жогина честный. Брать с вас нечего. Мы проверяли.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Как вывести Жогина?<span class="plus">+</span></summary>
+                    <p class="mt-3 text-sm leading-relaxed text-white/50">Никак. Он выходит сам. Обычно к семи вечера, обратно к десяти.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Жогин дал согласие?<span class="plus">+</span></summary>
+                    <p class="mt-3 text-sm leading-relaxed text-white/50">Да. Он подписал договор зонтом. Юрист сказал, что это не считается, но Жогин настаивает.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Что будет, если продать всех Жогиных?<span class="plus">+</span></summary>
+                    <p class="mt-3 text-sm leading-relaxed text-white/50">Один вернётся. Так работает ликвидность.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Это законно?<span class="plus">+</span></summary>
+                    <p class="mt-3 text-sm leading-relaxed text-white/50">Это пародия. Денег нет, ставок нет. Настоящий только Жогин.</p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="border-t border-white/10 bg-[#050707]">
+        <div class="mx-auto max-w-6xl px-4 py-10">
+            <div class="flex flex-wrap items-start justify-between gap-8">
+                <div class="max-w-md">
+                    <div class="flex items-center gap-3">
+                        <img src="zhogin-face.jpg" alt="Жогин" class="h-10 w-10 rounded-full object-cover object-[center_22%] ring-2 ring-[#b6ff2e]/50">
+                        <div>
+                            <div class="font-display text-lg font-black text-white">ЖОГИН ДРОП</div>
+                            <div class="text-[10px] uppercase tracking-[0.16em] text-white/30">дочернее подразделение Loxotron Corp</div>
+                        </div>
+                    </div>
+                    <p class="mt-4 text-xs leading-relaxed text-white/38">
+                        Пародия. Никаких реальных скинов, денег и торговых площадок.
+                        Жогин один. Он не продаётся, не обменивается и не улучшается.
+                    </p>
+                    <p class="mt-3 text-xs leading-relaxed text-white/30">
+                        Фото опубликовано с разрешения Жогина. Он разрешил.
+                        Если передумает — напишите, уберём за 0.00 ЖГН.
+                    </p>
+                    <p class="mt-4 text-[11px] text-white/25">
+                        Нажми <kbd>Ж</kbd> — Жогин услышит. На телефоне кнопка ниже.
+                    </p>
+                    <button type="button" id="callZhogin" class="btn-ghost mt-3 rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-wide">
+                        позвать Жогина
+                    </button>
+                </div>
+
+                <nav class="flex flex-col gap-2 text-xs text-white/45">
+                    <a href="index.html" class="hover:text-[#b6ff2e] transition-colors">Loxotron — главная</a>
+                    <a href="airline.html" class="hover:text-[#b6ff2e] transition-colors">Muxosansk Airlains</a>
+                    <a href="betting.html" class="hover:text-[#b6ff2e] transition-colors">Loxobet</a>
+                    <a href="bank.html" class="hover:text-[#b6ff2e] transition-colors">LoxoBank</a>
+                    <a href="zhogin.html" class="text-[#b6ff2e]">Жогин Дроп</a>
+                </nav>
+            </div>
+
+            <div class="mt-8 flex flex-col gap-2 border-t border-white/10 pt-5 text-[10px] uppercase tracking-[0.1em] text-white/25 sm:flex-row sm:items-center sm:justify-between">
+                <span>© 2026 Loxotron Corp. Жогин не одобряет, но уже согласился.</span>
+                <span>ЖГН не является валютой. ЖГН не является ничем.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно дропа -->
+    <div id="dropModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalName">
+        <div class="modal-card">
+            <button type="button" id="modalClose" class="absolute right-4 top-4 rounded-full border border-white/15 p-2 text-white/60 transition hover:border-[#b6ff2e]/60 hover:text-[#b6ff2e]" aria-label="Закрыть">
+                <i data-lucide="x" class="h-4 w-4"></i>
+            </button>
+
+            <div class="text-[10px] uppercase tracking-[0.24em] text-[#b6ff2e]">выпал</div>
+            <div class="mt-4 flex flex-col items-center text-center">
+                <div class="h-40 w-40 overflow-hidden rounded-2xl border-2 bg-black" id="modalImgFrame">
+                    <img id="modalImg" src="zhogin-face.jpg" alt="Выпавший Жогин" class="h-full w-full object-cover object-[center_22%]">
+                </div>
+                <div id="modalRarity" class="mt-4 rounded-full border px-3 py-1 text-[10px] uppercase tracking-[0.14em]">обычный</div>
+                <h3 id="modalName" class="font-display mt-3 text-2xl font-black text-white">Жогин обыкновенный</h3>
+                <p id="modalDesc" class="mt-2 max-w-xs text-sm leading-relaxed text-white/50">Стоит. Смотрит. Не мигает.</p>
+                <div class="mt-4 flex items-center gap-2 text-xs text-white/40">
+                    <span>Кейс: <span id="modalCase" class="text-white/70">Школьный</span></span>
+                    <span class="text-white/15">·</span>
+                    <span>Цена: <span id="modalValue" class="text-[#b6ff2e]">0.00 ЖГН</span></span>
+                </div>
+                <p class="mt-4 text-[11px] leading-relaxed text-white/35">Жогин уже добавлен в инвентарь. Отказаться нельзя: он согласился первым.</p>
+                <div class="mt-5 flex w-full gap-2">
+                    <button type="button" id="modalAgain" class="btn-acid flex-1 rounded-full px-4 py-3 text-xs font-black uppercase tracking-wide">ещё раз</button>
+                    <button type="button" id="modalKeep" class="btn-ghost flex-1 rounded-full px-4 py-3 text-xs font-semibold uppercase tracking-wide">в инвентарь</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Чат поддержки -->
+    <div class="fixed bottom-5 right-5 z-[95]">
+        <div id="chatPanel" class="chat-panel hidden" aria-hidden="true">
+            <div class="flex items-center gap-3 border-b border-white/10 p-3">
+                <img src="zhogin-face.jpg" alt="Жогин" class="h-9 w-9 rounded-full object-cover object-[center_22%] ring-1 ring-[#b6ff2e]/50">
+                <div class="min-w-0 flex-1">
+                    <div class="text-sm font-semibold text-white">Жогин · поддержка</div>
+                    <div class="flex items-center gap-1.5 text-[10px] text-white/35">
+                        <span class="h-1.5 w-1.5 rounded-full bg-[#b6ff2e]"></span>
+                        онлайн, но не отвечает
+                    </div>
+                </div>
+                <button type="button" id="chatClose" class="rounded-full p-1.5 text-white/40 hover:text-white" aria-label="Закрыть чат">
+                    <i data-lucide="x" class="h-4 w-4"></i>
+                </button>
+            </div>
+
+            <div id="chatMessages" class="chat-messages" aria-live="polite">
+                <div class="msg bot">Здравствуйте. Я Жогин. Чем могу не помочь?</div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 px-3 pb-2">
+                <button type="button" class="chat-quick rounded-full border border-white/10 px-2.5 py-1 text-[10px] text-white/45 hover:border-[#b6ff2e]/40 hover:text-[#b6ff2e] transition-colors" data-q="Где мой скин?">Где скин?</button>
+                <button type="button" class="chat-quick rounded-full border border-white/10 px-2.5 py-1 text-[10px] text-white/45 hover:border-[#b6ff2e]/40 hover:text-[#b6ff2e] transition-colors" data-q="Верните деньги">Верните деньги</button>
+                <button type="button" class="chat-quick rounded-full border border-white/10 px-2.5 py-1 text-[10px] text-white/45 hover:border-[#b6ff2e]/40 hover:text-[#b6ff2e] transition-colors" data-q="Ты настоящий?">Ты настоящий?</button>
+            </div>
+
+            <form id="chatForm" class="flex items-center gap-2 border-t border-white/10 p-2">
+                <input id="chatInput" type="text" autocomplete="off" placeholder="Напишите Жогину…" class="min-w-0 flex-1 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs text-white placeholder:text-white/25 focus:border-[#b6ff2e]/50 focus:outline-none">
+                <button type="submit" class="rounded-full bg-[#b6ff2e] p-2 text-black transition hover:brightness-110" aria-label="Отправить">
+                    <i data-lucide="send" class="h-4 w-4"></i>
+                </button>
+            </form>
+        </div>
+
+        <button type="button" id="chatToggle" class="flex items-center gap-2 rounded-full border border-[#b6ff2e]/45 bg-[#0a0e10] py-1.5 pl-1.5 pr-4 text-xs font-semibold text-white shadow-[0_10px_40px_rgba(0,0,0,0.5)] transition hover:border-[#b6ff2e]" aria-expanded="false" aria-controls="chatPanel" aria-label="Поддержка Жогин Дроп">
+            <img src="zhogin-face.jpg" alt="" class="h-8 w-8 rounded-full object-cover object-[center_22%]">
+            <span class="hidden flex-col items-start leading-tight sm:flex">
+                <span>Поддержка</span>
+                <span class="text-[9px] font-normal text-[#b6ff2e]">Жогин на связи</span>
+            </span>
+        </button>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            /* ---------- Предметы ---------- */
+            var ITEMS = [
+                {
+                    name: 'Жогин обыкновенный',
+                    rarity: 'Обычный',
+                    color: '#9ca3af',
+                    value: '0.00 ЖГН',
+                    desc: 'Стоит. Смотрит. Не мигает. В комплекте только он.',
+                    filter: '',
+                    weight: 40
+                },
+                {
+                    name: 'Жогин в фольге',
+                    rarity: 'Странный',
+                    color: '#22d3ee',
+                    value: '1 фольга',
+                    desc: 'Фольга была. Жогин остался. Фольгу мы не вернём.',
+                    filter: 'contrast(1.15) saturate(0.65)',
+                    weight: 20
+                },
+                {
+                    name: 'Жогин после школы',
+                    rarity: 'Обычный',
+                    color: '#9ca3af',
+                    value: '0.00 ЖГН + портфель',
+                    desc: 'Портфель не входит. Портфель у него.',
+                    filter: 'saturate(1.15)',
+                    weight: 34
+                },
+                {
+                    name: 'Жогин с зонтом',
+                    rarity: 'Редкий',
+                    color: '#60a5fa',
+                    value: '1 зонт (нет в наличии)',
+                    desc: 'Зонта нет. Но вы уже почувствовали, что он где-то рядом.',
+                    filter: 'hue-rotate(200deg) saturate(1.3)',
+                    weight: 10
+                },
+                {
+                    name: 'Жогин в кубе',
+                    rarity: 'Странный',
+                    color: '#22d3ee',
+                    value: '1 куб',
+                    desc: 'Он не в кубе. Куб в нём.',
+                    filter: 'hue-rotate(90deg) saturate(1.5)',
+                    weight: 18
+                },
+                {
+                    name: 'Жогин наоборот',
+                    rarity: 'Обычный',
+                    color: '#9ca3af',
+                    value: 'минус Жогин',
+                    desc: 'Тот же Жогин, только вверх ногами. Он не против.',
+                    filter: '',
+                    rotate: true,
+                    weight: 24
+                },
+                {
+                    name: 'Жогин, но не он',
+                    rarity: 'Подозрительный',
+                    color: '#fb7185',
+                    value: '2 подозрения',
+                    desc: 'Похож. Говорит, что не он. Мы не проверяли.',
+                    filter: 'blur(1.4px) contrast(1.1)',
+                    weight: 12
+                },
+                {
+                    name: 'Жогин 4K',
+                    rarity: 'Редкий',
+                    color: '#60a5fa',
+                    value: '4К Жогина',
+                    desc: 'Видно каждую мысль. Мысль одна: «отпусти».',
+                    filter: 'contrast(1.4) saturate(1.25)',
+                    weight: 9
+                },
+                {
+                    name: 'Жогин из 2007',
+                    rarity: 'Странный',
+                    color: '#22d3ee',
+                    value: '2007 ЖГН',
+                    desc: 'Тогда всё было лучше. Жогин был тот же.',
+                    filter: 'sepia(0.65) contrast(0.95)',
+                    weight: 14
+                },
+                {
+                    name: 'Жогин-призрак',
+                    rarity: 'Проклятый',
+                    color: '#a78bfa',
+                    value: '0.00 + страх',
+                    desc: 'Его почти не видно. Но он всё ещё занимает место.',
+                    filter: 'grayscale(1) opacity(0.55)',
+                    weight: 4
+                },
+                {
+                    name: 'Золотой Жогин',
+                    rarity: 'Легендарный',
+                    color: '#facc15',
+                    value: '3 пельменя',
+                    desc: 'Дороже обычного на 0.00 ЖГН. Выгодно.',
+                    filter: 'sepia(1) saturate(2.2) hue-rotate(-12deg) contrast(1.1)',
+                    weight: 3
+                },
+                {
+                    name: 'ЖОГИН',
+                    rarity: 'ЖОГИН',
+                    color: '#b6ff2e',
+                    value: 'бесценно',
+                    desc: 'В графе «тип» написано «Жогин». Других граф нет.',
+                    filter: '',
+                    weight: 1,
+                    locked: true
+                },
+                {
+                    name: 'Жогин в рассрочку',
+                    rarity: 'Подозрительный',
+                    color: '#fb7185',
+                    value: '0.00 × 12',
+                    desc: 'Сначала Жогин. Потом три месяца объяснений.',
+                    filter: 'brightness(0.85)',
+                    weight: 11
+                },
+                {
+                    name: 'Жогин, который вернулся за зонтом',
+                    rarity: 'Редкий',
+                    color: '#60a5fa',
+                    value: '1 зонт + 1 зонт',
+                    desc: 'Он уже заходил. Он снова заходит.',
+                    filter: 'hue-rotate(160deg)',
+                    weight: 8
+                },
+                {
+                    name: 'Жогин на минималках',
+                    rarity: 'Обычный',
+                    color: '#9ca3af',
+                    value: '0.00 ЖГН',
+                    desc: '128 пикселей Жогина. Остальное додумайте.',
+                    filter: 'blur(0.8px) saturate(0.8)',
+                    weight: 22
+                },
+                {
+                    name: 'Жогин с QR-кодом',
+                    rarity: 'Странный',
+                    color: '#22d3ee',
+                    value: '1 ссылка',
+                    desc: 'QR ведёт на эту же страницу. Не сканируйте.',
+                    filter: 'contrast(1.2)',
+                    weight: 13
+                }
+            ];
+
+            var STORAGE_KEY = 'zhogin_drop_inventory_v2';
+            var inventory = [0];
+            var selectedCase = 'Школьный';
+            var spinning = false;
+
+            function $(id) {
+                return document.getElementById(id);
+            }
+
+            function plural(n, forms) {
+                var n10 = n % 10;
+                var n100 = n % 100;
+                if (n10 === 1 && n100 !== 11) return forms[0];
+                if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return forms[1];
+                return forms[2];
+            }
+
+            function pickItemIndex() {
+                var total = 0;
+                var i;
+                for (i = 0; i < ITEMS.length; i++) {
+                    total += ITEMS[i].weight || 1;
+                }
+                var r = Math.random() * total;
+                for (i = 0; i < ITEMS.length; i++) {
+                    r -= ITEMS[i].weight || 1;
+                    if (r <= 0) return i;
+                }
+                return 0;
+            }
+
+            /* ---------- Инвентарь ---------- */
+            function loadInventory() {
+                try {
+                    var raw = window.localStorage.getItem(STORAGE_KEY);
+                    if (raw) {
+                        var parsed = JSON.parse(raw);
+                        if (Array.isArray(parsed)) {
+                            inventory = parsed.filter(function (idx) {
+                                return Number.isInteger(idx) && ITEMS[idx];
+                            });
+                        }
+                    }
+                } catch (err) {
+                    inventory = [0];
+                }
+                if (!inventory.length) inventory = [0];
+            }
+
+            function saveInventory() {
+                try {
+                    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(inventory));
+                } catch (err) {
+                    /* localStorage может быть выключен. Жогин не расстроится. */
+                }
+            }
+
+            function renderInventory() {
+                var grid = $('inventoryGrid');
+                grid.innerHTML = '';
+
+                inventory.forEach(function (itemIndex, position) {
+                    var item = ITEMS[itemIndex] || ITEMS[0];
+                    var card = document.createElement('div');
+                    card.className = 'inv-card';
+                    if (item.rarity === 'ЖОГИН') card.classList.add('inv-special');
+                    card.style.setProperty('--rarity', item.color);
+
+                    var imgStyle = 'filter:' + (item.filter || 'none') + ';' + (item.rotate ? 'transform:rotate(180deg);' : '');
+                    card.innerHTML = '' +
+                        '<div class="relative bg-black">' +
+                        '<img src="zhogin-face.jpg" alt="' + item.name.replace(/"/g, '&quot;') + '" loading="lazy" style="' + imgStyle + '">' +
+                        '<span class="absolute left-2 top-2 rounded border bg-black/70 px-1.5 py-0.5 text-[8px] uppercase tracking-[0.1em]" style="border-color:' + item.color + ';color:' + item.color + '">' + item.rarity + '</span>' +
+                        '</div>' +
+                        '<div class="p-3">' +
+                        '<div class="h-8 overflow-hidden text-[11px] font-semibold leading-tight text-white">' + item.name + '</div>' +
+                        '<div class="mt-1 text-[10px] text-white/35">' + item.value + '</div>' +
+                        '<button type="button" class="mt-2 w-full rounded border border-white/10 px-2 py-1.5 text-[9px] uppercase tracking-[0.08em] text-white/55 transition hover:border-[#b6ff2e]/40 hover:text-[#b6ff2e]"></button>' +
+                        '</div>';
+
+                    var sellBtn = card.querySelector('button');
+                    sellBtn.textContent = item.locked ? 'не продаётся' : 'продать за 0.00';
+                    if (item.locked) {
+                        sellBtn.disabled = true;
+                        sellBtn.classList.add('cursor-not-allowed', 'opacity-40');
+                    } else {
+                        sellBtn.addEventListener('click', function () {
+                            sellAt(position);
+                        });
+                    }
+
+                    grid.appendChild(card);
+                });
+
+                var count = inventory.length;
+                $('invCount').textContent = count + ' ' + plural(count, ['Жогин', 'Жогина', 'Жогиных']);
+                $('upgradeHave').textContent = String(count);
+                $('upgradeWord').textContent = plural(count, ['Жогин', 'Жогина', 'Жогиных']);
+            }
+
+            function sellAt(position) {
+                var item = ITEMS[inventory[position]];
+                if (!item || item.locked) return;
+                inventory.splice(position, 1);
+                var returned = false;
+                if (!inventory.length) {
+                    inventory.push(0);
+                    returned = true;
+                }
+                saveInventory();
+                renderInventory();
+                showToast(returned
+                    ? 'Инвентарь опустел. Жогин вернулся. Он всегда возвращается.'
+                    : 'Продано: ' + item.name + '. Цена: 0.00 ЖГН. Жогин остался.');
+            }
+
+            function clearInventory() {
+                if (!window.confirm('Отпустить всех Жогиных? Они вернутся.')) return;
+                inventory = [0];
+                saveInventory();
+                renderInventory();
+                showToast('Все отпущены. Один вернулся. Остальные тоже, но позже.');
+            }
+
+            function upgradeZhogin() {
+                if (inventory.length < 10) {
+                    showToast('Недостаточно Жогиных. У вас ' + inventory.length + '. Нужно 10. Жогин считает, что вы не старались.');
+                    return;
+                }
+
+                var removable = [];
+                inventory.forEach(function (itemIndex, position) {
+                    if (!ITEMS[itemIndex].locked) removable.push(position);
+                });
+
+                if (removable.length < 10) {
+                    showToast('Среди ваших Жогиных есть ЖОГИН. Его нельзя положить в апгрейд. Он и так лучший.');
+                    return;
+                }
+
+                var removeSet = {};
+                removable.slice(0, 10).forEach(function (position) {
+                    removeSet[position] = true;
+                });
+
+                inventory = inventory.filter(function (_, position) {
+                    return !removeSet[position];
+                });
+                inventory.push(11);
+                saveInventory();
+                renderInventory();
+                showToast('Готово: 10 Жогиных стали одним ЖОГИНом. Девять ушли. Вопросы?');
+                rain(10, true);
+            }
+
+            /* ---------- Рулетка ---------- */
+            var strip = $('rouletteStrip');
+            var viewport = $('rouletteViewport');
+
+            function buildStrip(targetIndex) {
+                strip.innerHTML = '';
+                strip.style.transition = 'none';
+                strip.style.transform = 'translateX(0)';
+
+                var totalCards = 30;
+                var targetPosition = 22;
+
+                for (var i = 0; i < totalCards; i++) {
+                    var index = (targetIndex !== null && i === targetPosition) ? targetIndex : pickItemIndex();
+                    var item = ITEMS[index];
+                    var card = document.createElement('div');
+                    card.className = 'reel-card';
+                    card.style.setProperty('--rarity', item.color);
+
+                    var imgStyle = 'filter:' + (item.filter || 'none') + ';' + (item.rotate ? 'transform:rotate(180deg);' : '');
+                    card.innerHTML = '' +
+                        '<div class="reel-img"><img src="zhogin-face.jpg" alt="" loading="lazy" style="' + imgStyle + '"></div>' +
+                        '<div class="reel-name">' + item.name + '</div>' +
+                        '<div class="reel-rarity" style="color:' + item.color + '">' + item.rarity + '</div>';
+
+                    strip.appendChild(card);
+                }
+
+                return targetPosition;
+            }
+
+            function updateOpenLabel() {
+                $('caseLabel').textContent = selectedCase.toUpperCase();
+                $('openCaseBtn').textContent = 'ОТКРЫТЬ КЕЙС «' + selectedCase.toUpperCase() + '» — 0.00 ЖГН';
+            }
+
+            function spin() {
+                if (spinning) return;
+                spinning = true;
+
+                var openBtn = $('openCaseBtn');
+                openBtn.disabled = true;
+                openBtn.classList.add('opacity-70');
+
+                var resultIndex = pickItemIndex();
+                var resultItem = ITEMS[resultIndex];
+                var targetPosition = buildStrip(resultIndex);
+
+                /* Принудительный reflow, чтобы анимация началась с нуля */
+                void strip.offsetWidth;
+
+                window.requestAnimationFrame(function () {
+                    window.requestAnimationFrame(function () {
+                        var target = strip.children[targetPosition];
+                        if (!target) {
+                            finishSpin(resultIndex);
+                            return;
+                        }
+                        var targetCenter = target.offsetLeft + target.offsetWidth / 2;
+                        var jitter = (Math.random() - 0.5) * 34;
+                        var shift = targetCenter - viewport.clientWidth / 2 + jitter;
+                        var duration = reduceMotion ? 0.9 : 4.4;
+
+                        strip.style.transition = 'transform ' + duration + 's cubic-bezier(0.08, 0.72, 0.12, 1)';
+                        strip.style.transform = 'translateX(' + (-shift) + 'px)';
+                    });
+                });
+
+                var finished = false;
+
+                function finishSpin(index) {
+                    if (finished) return;
+                    finished = true;
+
+                    var item = ITEMS[index];
+                    inventory.push(index);
+                    saveInventory();
+                    renderInventory();
+
+                    $('lastDrop').textContent = item.name + ' · ' + item.rarity;
+                    $('lastDrop').style.color = item.color;
+
+                    spinning = false;
+                    openBtn.disabled = false;
+                    openBtn.classList.remove('opacity-70');
+
+                    showDropModal(item);
+                }
+
+                var onEnd = function () {
+                    finishSpin(resultIndex);
+                };
+
+                strip.addEventListener('transitionend', onEnd, { once: true });
+                window.setTimeout(onEnd, reduceMotion ? 1200 : 4800);
+            }
+
+            function showDropModal(item) {
+                var modal = $('dropModal');
+                var img = $('modalImg');
+                var frame = $('modalImgFrame');
+                var rarity = $('modalRarity');
+
+                img.style.filter = item.filter || 'none';
+                img.style.transform = item.rotate ? 'rotate(180deg)' : 'none';
+
+                frame.style.borderColor = item.color;
+                frame.style.boxShadow = '0 0 45px ' + item.color + '33';
+
+                rarity.textContent = item.rarity;
+                rarity.style.color = item.color;
+                rarity.style.borderColor = item.color + '88';
+                rarity.style.background = item.color + '14';
+
+                $('modalName').textContent = item.name;
+                $('modalDesc').textContent = item.desc;
+                $('modalValue').textContent = item.value;
+                $('modalCase').textContent = selectedCase;
+
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+
+                window.setTimeout(function () {
+                    $('modalClose').focus();
+                }, 60);
+            }
+
+            function closeModal() {
+                $('dropModal').classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+
+            /* ---------- Тост ---------- */
+            var toastTimer = null;
+
+            function showToast(text) {
+                var toast = $('toast');
+                toast.textContent = text;
+                toast.classList.add('show');
+                window.clearTimeout(toastTimer);
+                toastTimer = window.setTimeout(function () {
+                    toast.classList.remove('show');
+                }, 3000);
+            }
+
+            /* ---------- Дождь из Жогиных ---------- */
+            function rain(count, quiet) {
+                var amount = count || 16;
+                for (var i = 0; i < amount; i++) {
+                    var img = document.createElement('img');
+                    img.src = 'zhogin-face.jpg';
+                    img.alt = '';
+                    img.className = 'rain-img';
+                    img.style.left = (Math.random() * 100) + 'vw';
+                    img.style.width = (38 + Math.random() * 62) + 'px';
+                    img.style.animationDuration = (1.5 + Math.random() * 1.4) + 's';
+                    img.style.animationDelay = (Math.random() * 0.35) + 's';
+                    img.style.setProperty('--rot', (Math.random() * 320 - 160) + 'deg');
+                    document.body.appendChild(img);
+                    window.setTimeout(function (node) {
+                        return function () {
+                            node.remove();
+                        };
+                    }(img), 3400);
+                }
+                if (!quiet) showToast('Жогин услышал. Он уже здесь.');
+            }
+
+            /* ---------- Капча ---------- */
+            function initCaptcha() {
+                var cells = Array.prototype.slice.call(document.querySelectorAll('.captcha-cell'));
+                var result = $('captchaResult');
+
+                cells.forEach(function (cell) {
+                    cell.addEventListener('click', function () {
+                        cell.classList.toggle('picked');
+                    });
+                });
+
+                $('captchaSubmit').addEventListener('click', function () {
+                    var picked = cells.filter(function (cell) {
+                        return cell.classList.contains('picked');
+                    }).length;
+
+                    if (picked === 0) {
+                        result.textContent = 'Ни одного Жогина. Подозрительно. Но мы всё равно вас пустим: Жогин уже внутри.';
+                    } else if (picked === 9) {
+                        result.textContent = 'Верно. Вы человек. Жогин подтвердил лично. Он стоял рядом.';
+                    } else {
+                        result.textContent = 'Выбрано ' + picked + ' из 9. Жогин есть везде, значит вы правы частично. Проходите.';
+                    }
+                });
+
+                $('captchaReset').addEventListener('click', function () {
+                    cells.forEach(function (cell) {
+                        cell.classList.remove('picked');
+                    });
+                    result.textContent = '';
+                });
+            }
+
+            /* ---------- Чат ---------- */
+            function initChat() {
+                var panel = $('chatPanel');
+                var toggle = $('chatToggle');
+                var input = $('chatInput');
+                var messages = $('chatMessages');
+
+                var quickReplies = {
+                    'Где мой скин?': 'Скин у вас. Он уже стоит. Проверьте стул.',
+                    'Верните деньги': 'Какие деньги? Мы работаем за Жогина.',
+                    'Ты настоящий?': 'Я Жогин. Настоящий. На фотографии тоже я. Вопросы?'
+                };
+
+                var randomReplies = [
+                    'Я вас понял. Я вас не понял. Оба варианта верны.',
+                    'Деньги вернуть нельзя. Их не было.',
+                    'Скин уже у вас. Он сидит на стуле.',
+                    'Попробуйте обновить страницу. Я останусь.',
+                    'Этот чат записывается. Жогиным.',
+                    'У вас красивый зонт. Отдайте.',
+                    'Жогин не отвечает. Жогин присутствует.',
+                    'Ваш запрос принят. Он лежит рядом с Жогиным.',
+                    'Поддержка работает с 0:00 до 0:00. Сейчас как раз рабочее время.',
+                    'Если это срочно, скажите Жогину лично. Он за спиной.'
+                ];
+
+                function addMessage(text, mine) {
+                    var node = document.createElement('div');
+                    node.className = 'msg ' + (mine ? 'me' : 'bot');
+                    node.textContent = text;
+                    messages.appendChild(node);
+                    messages.scrollTop = messages.scrollHeight;
+                }
+
+                function botAnswer(text) {
+                    var answer = quickReplies[text] || randomReplies[Math.floor(Math.random() * randomReplies.length)];
+                    window.setTimeout(function () {
+                        addMessage(answer, false);
+                    }, 650);
+                }
+
+                function send(text) {
+                    var trimmed = String(text || '').trim();
+                    if (!trimmed) return;
+                    addMessage(trimmed, true);
+                    botAnswer(trimmed);
+                }
+
+                toggle.addEventListener('click', function () {
+                    var closed = panel.classList.toggle('hidden');
+                    toggle.setAttribute('aria-expanded', String(!closed));
+                    panel.setAttribute('aria-hidden', String(closed));
+                    if (!closed) {
+                        window.setTimeout(function () {
+                            input.focus();
+                        }, 120);
+                    }
+                });
+
+                $('chatClose').addEventListener('click', function () {
+                    panel.classList.add('hidden');
+                    panel.setAttribute('aria-hidden', 'true');
+                    toggle.setAttribute('aria-expanded', 'false');
+                });
+
+                $('chatForm').addEventListener('submit', function (event) {
+                    event.preventDefault();
+                    send(input.value);
+                    input.value = '';
+                });
+
+                Array.prototype.forEach.call(document.querySelectorAll('.chat-quick'), function (button) {
+                    button.addEventListener('click', function () {
+                        send(button.getAttribute('data-q'));
+                    });
+                });
+            }
+
+            /* ---------- Инициализация ---------- */
+            function init() {
+                if (window.lucide) {
+                    window.lucide.createIcons();
+                }
+
+                loadInventory();
+                renderInventory();
+                buildStrip(null);
+                updateOpenLabel();
+
+                Array.prototype.forEach.call(document.querySelectorAll('.case-card'), function (button) {
+                    button.addEventListener('click', function () {
+                        selectedCase = button.getAttribute('data-case');
+                        Array.prototype.forEach.call(document.querySelectorAll('.case-card'), function (other) {
+                            var isActive = other === button;
+                            other.classList.toggle('active', isActive);
+                            other.setAttribute('aria-pressed', String(isActive));
+                        });
+                        updateOpenLabel();
+                        showToast('Выбран кейс «' + selectedCase + '». Содержимое не изменилось.');
+                    });
+                });
+
+                $('openCaseBtn').addEventListener('click', spin);
+                $('clearInv').addEventListener('click', clearInventory);
+                $('upgradeBtn').addEventListener('click', upgradeZhogin);
+
+                $('modalClose').addEventListener('click', closeModal);
+                $('modalKeep').addEventListener('click', function () {
+                    closeModal();
+                    document.getElementById('inventory').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+                });
+                $('modalAgain').addEventListener('click', function () {
+                    closeModal();
+                    window.setTimeout(spin, 260);
+                });
+                $('dropModal').addEventListener('click', function (event) {
+                    if (event.target === $('dropModal')) closeModal();
+                });
+                document.addEventListener('keydown', function (event) {
+                    if (event.key === 'Escape' && !$('dropModal').classList.contains('hidden')) {
+                        closeModal();
+                    }
+                });
+
+                initChat();
+                initCaptcha();
+
+                $('callZhogin').addEventListener('click', function () {
+                    rain(18);
+                });
+
+                document.addEventListener('keydown', function (event) {
+                    if (event.repeat) return;
+                    var tag = event.target && event.target.tagName;
+                    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+                    var isZhe = event.key && event.key.toLowerCase() === 'ж';
+                    var isSemicolon = event.code === 'Semicolon';
+                    if (isZhe || isSemicolon) {
+                        event.preventDefault();
+                        rain(18);
+                    }
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>
